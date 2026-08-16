@@ -2,244 +2,554 @@
 <html lang="zh-CN">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KoltGames 是一个专注于有趣体验与实用工具的独立游戏团队。">
+  <meta name="theme-color" content="#14263d">
+  <title>KoltGames | Independent Game Team</title>
+  <style>
+    :root {
+      --ink: #14263d;
+      --ink-soft: #29425b;
+      --sky: #16b9df;
+      --sky-light: #dff8fb;
+      --yellow: #ffc52b;
+      --coral: #ff715b;
+      --cream: #ffffff;
+      --white: #ffffff;
+      --line: rgba(20, 38, 61, 0.14);
+      --shadow: 0 16px 42px rgba(20, 38, 61, 0.08);
+    }
 
-<title>KOLT Studio - Support</title>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-<style>
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
+    a { color: inherit; }
 
-    background: #f7f7f7;
-    color: #333;
-}
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      box-shadow: 0 1px 0 var(--line);
+      backdrop-filter: blur(14px);
+    }
 
-.container {
-    max-width: 720px;
-    margin: 50px auto;
-    padding: 20px;
-}
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1120px, calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+    }
 
-.card {
-    background: white;
-    border-radius: 16px;
-    padding: 32px;
-    margin-bottom: 24px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-}
+    .wordmark {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
 
-h1 {
-    text-align: center;
-    font-size: 36px;
-}
+    .wordmark span { color: #079ec5; }
 
-.subtitle {
-    text-align: center;
-    color: #777;
-}
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
 
-h2 {
-    margin-top: 0;
-}
+    .nav-links a {
+      padding: 0.5rem 0;
+      text-decoration: none;
+      opacity: 0.72;
+      transition: color 180ms ease, opacity 180ms ease;
+    }
 
-.game {
-    padding: 15px;
-    background: #fafafa;
-    border-radius: 12px;
-    margin-bottom: 12px;
-}
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--yellow); opacity: 1; }
 
-.button {
+    .hero {
+      position: relative;
+      min-height: min(720px, calc(100vh - 72px));
+      overflow: hidden;
+      background: var(--white);
+    }
 
-    display: inline-block;
+    .hero-track {
+      display: flex;
+      height: min(660px, calc(100vh - 72px));
+      transition: transform 560ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
 
-    padding: 12px 24px;
+    .hero-slide {
+      position: relative;
+      display: grid;
+      min-width: 100%;
+      overflow: hidden;
+      place-items: center;
+      padding: 5rem 1.25rem 7rem;
+      isolation: isolate;
+    }
 
-    border-radius: 30px;
+    .hero-slide::before,
+    .hero-slide::after {
+      position: absolute;
+      z-index: -1;
+      display: block;
+      border: 3px solid rgba(22, 185, 223, 0.2);
+      border-radius: 50%;
+      content: "";
+    }
 
-    background: #24292f;
+    .hero-slide::before { width: 460px; height: 460px; top: -250px; left: -170px; }
+    .hero-slide::after { width: 620px; height: 620px; right: -310px; bottom: -390px; border-color: rgba(255, 113, 91, 0.2); }
+    .hero-image-slide {
+      display: block;
+      padding: 0;
+      background: var(--ink);
+    }
 
-    color:white;
+    .hero-banner-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
 
-    text-decoration:none;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
-    margin-top:10px;
+    .hero-content { width: min(900px, 100%); text-align: center; }
 
-}
+    .hero-logo {
+      display: block;
+      width: min(430px, 80vw);
+      height: auto;
+      margin: 0 auto 2rem;
+      filter: drop-shadow(0 20px 12px rgba(20, 38, 61, 0.2));
+    }
 
-.qrcode {
+    .hero-slide h2 {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
 
-    display:block;
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      color: #078aa9;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
 
-    width:240px;
+    .hero p {
+      max-width: 560px;
+      margin: 1.2rem auto 0;
+      color: var(--ink-soft);
+      font-size: 1.08rem;
+    }
 
-    max-width:100%;
+    .hero-controls {
+      position: absolute;
+      right: max(1.25rem, calc((100vw - 1120px) / 2));
+      bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
 
-    margin:20px auto;
+    .hero-arrow {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
 
-}
+    .hero-arrow:hover,
+    .hero-arrow:focus-visible { background: var(--ink); color: var(--white); transform: translateY(-2px); }
 
-.footer {
+    .hero-dots { display: flex; gap: 0.45rem; margin: 0 0.35rem; }
 
-    text-align:center;
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(20, 38, 61, 0.25);
+      cursor: pointer;
+    }
 
-    color:#999;
+    .hero-dot[aria-current="true"] { background: var(--ink); }
 
-    font-size:14px;
+    .hero-dot:focus-visible,
+    .hero-arrow:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 
-}
+    .section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 7rem 0;
+    }
 
-</style>
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
 
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p { max-width: 370px; margin: 0; color: var(--ink-soft); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project {
+      position: relative;
+      display: flex;
+      min-height: 280px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 2rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcfe;
+      box-shadow: var(--shadow);
+    }
+
+    .project::after {
+      position: absolute;
+      right: -40px;
+      bottom: -60px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: var(--sky-light);
+      content: "";
+    }
+
+    .project:nth-child(2)::after { background: #fff0a7; }
+    .project-top { position: relative; z-index: 1; }
+
+    .project-icon {
+      display: block;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 1.5rem;
+      border: 4px solid var(--white);
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 8px 18px rgba(20, 38, 61, 0.16);
+    }
+
+    .project-tag {
+      display: inline-flex;
+      margin-bottom: 1.25rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--sky-light);
+      color: var(--ink-soft);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project:nth-child(2) .project-tag { background: #fff0a7; }
+    .project h3 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
+    .project p { max-width: 38ch; margin: 0.75rem 0 0; color: var(--ink-soft); }
+
+    .project-link {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      margin-top: 1.5rem;
+      color: var(--ink);
+      font-weight: 900;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25em;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+      padding-top: 2rem;
+    }
+
+    .about h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; }
+    .about-copy { color: var(--ink-soft); font-size: 1.08rem; }
+    .about-copy p { margin-top: 0; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .principle { padding-top: 1rem; border-top: 3px solid var(--coral); }
+    .principle:nth-child(2) { border-color: var(--yellow); }
+    .principle:nth-child(3) { border-color: var(--sky); }
+    .principle strong { display: block; margin-bottom: 0.35rem; }
+    .principle span { color: var(--ink-soft); font-size: 0.9rem; }
+
+    .contact-band { background: #fff2d1; color: var(--ink); }
+    .contact { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+    .contact h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; }
+    .contact p { max-width: 520px; margin: 1rem 0 0; font-size: 1.05rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.15rem;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible { background: transparent; color: var(--ink); transform: translateY(-2px); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover,
+    .button.secondary:focus-visible { background: var(--ink); color: var(--white); }
+
+    footer { padding: 2rem 1.25rem; background: var(--ink); color: rgba(255, 255, 255, 0.72); text-align: center; font-size: 0.85rem; }
+
+    @media (max-width: 720px) {
+      .nav { width: min(100% - 28px, 1120px); min-height: 64px; }
+      .wordmark { font-size: 1rem; }
+      .nav-links { gap: 0.9rem; font-size: 0.65rem; }
+      .hero { min-height: 650px; padding-top: 3rem; }
+      .hero-logo { width: min(350px, 84vw); }
+      .hero p { font-size: 1rem; }
+      .section { width: min(100% - 28px, 1120px); padding: 4.5rem 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 1rem; }
+      .project-grid, .about, .principles, .contact { grid-template-columns: 1fr; }
+      .about { gap: 1.5rem; }
+      .principles { gap: 1.25rem; }
+      .contact-actions { justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 
-
-<body>
-
-
-<div class="container">
-
-
-<div class="card">
-
-<h1>KOLT Studio</h1>
-
-<p class="subtitle">
-Independent Game Developer
-</p>
-
-<p>
-Hi，我是Kolt，一名独立App开发者。
-<br>
-这里分享我的作品、开源项目以及开发记录。
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h2>🎮 项目</h2>
-
-
-<div class="game">
-
-<h3>翁叔表情包</h3>
-
-<p>
-一款将Telegram和Line表情包导出为Gif的工具
-</p>
-
-<a class="button"
-href="https://github.com/sticker2gif"
-target="_blank">
-GitHub
-</a>
-
-</div>
-
-
-
-<div class="game">
-
-<h3>AssetsYes</h3>
-
-<p>
-一款轻量化地压缩图片和音频的工具。
-</p>
-
-<a class="button"
-href="https://github.com/KoltWeng"
-target="_blank">
-GitHub
-</a>
-
-</div>
-
-
-</div>
-
-
-
-
-<div class="card">
-
-<h2>❤️ Support Development</h2>
-
-
-<p>
-如果喜欢我的游戏或者开源项目，
-欢迎支持独立游戏开发。
-</p>
-
-
-<h3>GitHub Sponsors</h3>
-
-<a class="button"
-href="https://github.com/sponsors/KoltWeng"
-target="_blank">
-
-Sponsor
-
-</a>
-
-
-
-<h3>
-微信赞赏
-</h3>
-
-
-<img
-class="qrcode"
-src="../assets/WeChat-pay.jpg"
-alt="微信赞赏二维码">
-
-
-<p style="text-align:center">
-感谢你的支持 ❤️
-</p>
-
-
-</div>
-
-
-
-
-<div class="card">
-
-<h2>📬 Contact</h2>
-
-<p>
-GitHub:
-<a href="https://github.com/KoltWeng">
-github.com/KoltWeng
-</a>
-</p>
-
-</div>
-
-
-
-<p class="footer">
-
-© KOLT Studio
-
-</p>
-
-
-</div>
-
-
+<body id="top">
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="#top" aria-label="KoltGames 首页">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="#projects">作品</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-roledescription="carousel" aria-label="KoltGames 主 Banner">
+      <div class="hero-track">
+        <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-1">
+          <img class="hero-banner-image" src="assets/banner-team.jpg" alt="KoltGames 团队介绍场景：猫咪 Logo、游戏设备和明亮户外世界" width="1920" height="900">
+          <h2 class="sr-only" id="hero-title-1">KoltGames 团队介绍</h2>
+        </article>
+
+        <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-2">
+          <img class="hero-banner-image" src="assets/banner-moka-flip.jpg" alt="魔卡翻翻游戏场景：魔法猫咪、卡牌和森林瀑布" width="1920" height="900">
+          <h2 class="sr-only" id="hero-title-2">魔卡翻翻</h2>
+        </article>
+
+        <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-3">
+          <img class="hero-banner-image" src="assets/banner-meow-morning-tea.jpg" alt="喵记早茶游戏场景：猫咪厨师、早茶和关卡画面" width="1920" height="900">
+          <h2 class="sr-only" id="hero-title-3">喵记早茶</h2>
+        </article>
+      </div>
+
+      <div class="hero-controls" aria-label="Banner 控制">
+        <button class="hero-arrow" type="button" data-direction="prev" aria-label="上一张 Banner">←</button>
+        <div class="hero-dots">
+          <button class="hero-dot" type="button" data-slide="0" aria-label="第 1 张 Banner" aria-current="true"></button>
+          <button class="hero-dot" type="button" data-slide="1" aria-label="第 2 张 Banner" aria-current="false"></button>
+          <button class="hero-dot" type="button" data-slide="2" aria-label="第 3 张 Banner" aria-current="false"></button>
+        </div>
+        <button class="hero-arrow" type="button" data-direction="next" aria-label="下一张 Banner">→</button>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title">Our projects</h2>
+        </div>
+        <p>从小而精的工具，到正在成长中的游戏想法，我们把每一个项目都做得好玩、好用、值得分享。</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-top">
+            <img class="project-icon" src="assets/moka-flip-icon.png" alt="魔卡翻翻 Icon" width="512" height="512">
+            <span class="project-tag">Game · In development</span>
+            <h3>魔卡翻翻</h3>
+            <p>一款围绕记忆、观察和节奏展开的轻量卡牌游戏。</p>
+          </div>
+          <a class="project-link" href="#contact">Stay tuned for more ↗</a>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <img class="project-icon" src="assets/meow-morning-tea-icon.png" alt="喵记早茶 Icon" width="1024" height="1024">
+            <span class="project-tag">Game · In development</span>
+            <h3>喵记早茶</h3>
+            <p>一款带着猫咪、早茶和日常故事展开的温暖休闲游戏。</p>
+          </div>
+          <a class="project-link" href="#contact">Stay tuned for more ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">The team</p>
+        <h2 id="about-title">Small team.<br>Big curiosity.</h2>
+      </div>
+      <div class="about-copy">
+        <p>KoltGames 由热爱游戏、设计和折腾新点子的独立创作者组成。我们相信好作品不必复杂，但一定要有自己的性格。</p>
+        <div class="principles" aria-label="团队理念">
+          <div class="principle"><strong>Play first</strong><span>先找到真正好玩的感觉。</span></div>
+          <div class="principle"><strong>Make it clear</strong><span>让每一次互动都自然顺手。</span></div>
+          <div class="principle"><strong>Ship with care</strong><span>把细节打磨到值得交付。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="section contact">
+        <div>
+          <p class="eyebrow">Stay in touch</p>
+          <h2 id="contact-title">Let's make something fun.</h2>
+          <p>有合作想法、项目反馈或其他问题，欢迎通过邮箱联系我们。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:wenggx@gmail.com">wenggx@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 KoltGames. Made with curiosity and care.</footer>
+
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const track = document.querySelector('.hero-track');
+      const slides = Array.from(document.querySelectorAll('.hero-slide'));
+      const dots = Array.from(document.querySelectorAll('.hero-dot'));
+      const buttons = Array.from(document.querySelectorAll('.hero-arrow'));
+      let current = 0;
+      let timer;
+
+      const showSlide = (index) => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        slides.forEach((slide, slideIndex) => {
+          slide.setAttribute('aria-hidden', slideIndex === current ? 'false' : 'true');
+        });
+        dots.forEach((dot, dotIndex) => {
+          dot.setAttribute('aria-current', dotIndex === current ? 'true' : 'false');
+        });
+      };
+
+      const startTimer = () => {
+        window.clearInterval(timer);
+        timer = window.setInterval(() => showSlide(current + 1), 6000);
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          showSlide(current + (button.dataset.direction === 'next' ? 1 : -1));
+          startTimer();
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          showSlide(Number(dot.dataset.slide));
+          startTimer();
+        });
+      });
+
+      hero.addEventListener('mouseenter', () => window.clearInterval(timer));
+      hero.addEventListener('mouseleave', startTimer);
+      hero.addEventListener('focusin', () => window.clearInterval(timer));
+      hero.addEventListener('focusout', (event) => {
+        if (!hero.contains(event.relatedTarget)) startTimer();
+      });
+
+      showSlide(0);
+      startTimer();
+    })();
+  </script>
 </body>
 
 </html>
