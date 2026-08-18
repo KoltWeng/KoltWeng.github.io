@@ -86,14 +86,12 @@
 
     .hero {
       position: relative;
-      min-height: 900px;
       overflow: hidden;
       background: var(--white);
     }
 
     .hero-track {
       display: flex;
-      height: 900px;
       transition: transform 560ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
@@ -121,6 +119,7 @@
     .hero-slide::after { width: 620px; height: 620px; right: -310px; bottom: -390px; border-color: rgba(255, 113, 91, 0.2); }
     .hero-image-slide {
       display: block;
+      aspect-ratio: 1920 / 650;
       padding: 0;
       background: var(--ink);
     }
@@ -129,7 +128,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
     }
 
@@ -377,8 +376,8 @@
       .nav-links { gap: 0.9rem; font-size: 0.65rem; }
       .hero { min-height: auto; }
       .hero-track { height: auto; }
-      .hero-slide { aspect-ratio: 1920 / 900; padding: 0; }
-      .hero-image-slide { aspect-ratio: 1920 / 900; }
+      .hero-slide { aspect-ratio: 1920 / 650; padding: 0; }
+      .hero-image-slide { aspect-ratio: 1920 / 650; }
       .hero-banner-image { height: auto; min-height: 0; object-fit: contain; }
       .hero-controls { bottom: 0.75rem; }
       .hero-logo { width: min(350px, 84vw); }
