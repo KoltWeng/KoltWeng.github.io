@@ -305,6 +305,44 @@
     .project h3 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
     .project p { max-width: 38ch; margin: 0.75rem 0 0; color: var(--ink-soft); }
 
+    .project-tag.live { background: #d6f7e4; color: #0f6b45; }
+
+    .project-qrcode {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .project-qrcode img {
+      display: block;
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+    .project-qrcode-text { min-width: 0; }
+
+    .project-qrcode-text strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    .project-qrcode-text span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
     .project-link {
       position: relative;
       z-index: 1;
@@ -386,6 +424,8 @@
       .section-heading { display: block; }
       .section-heading p { margin-top: 1rem; }
       .project-grid, .about, .principles, .contact { grid-template-columns: 1fr; }
+      .project-qrcode { flex-direction: column; align-items: flex-start; text-align: left; }
+      .project-qrcode img { width: 132px; height: 132px; }
       .about { gap: 1.5rem; }
       .principles { gap: 1.25rem; }
       .contact-actions { justify-content: flex-start; }
@@ -459,11 +499,17 @@
         <article class="project">
           <div class="project-top">
             <img class="project-icon" src="assets/moka-flip-icon.png" alt="魔卡翻翻 Icon" width="512" height="512">
-            <span class="project-tag">Game · In development</span>
+            <span class="project-tag live">Game · 微信小游戏已上线</span>
             <h3>魔卡翻翻</h3>
             <p>一款围绕记忆、观察和节奏展开的轻量卡牌游戏。</p>
           </div>
-          <a class="project-link" href="#contact">Stay tuned for more ↗</a>
+          <div class="project-qrcode">
+            <img src="assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="344" height="344">
+            <div class="project-qrcode-text">
+              <strong>微信扫码即玩</strong>
+              <span>打开微信扫一扫，无需下载，直接开始游戏。</span>
+            </div>
+          </div>
         </article>
 
         <article class="project">
