@@ -4,18 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KoltGames 是一个专注于有趣体验与实用工具的独立游戏团队。">
+  <meta name="description" content="KoltGames 是一个专注于有趣休闲游戏与免费实用 Web 工具的独立创作团队，旗下包含《魔卡翻翻》微信小游戏与「翁叔表情包转 GIF」在线工具及创作技术手记。">
   <meta name="theme-color" content="#14263d">
-  <title>KoltGames | Independent Game Team</title>
+  <link rel="canonical" href="https://koltgames.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KoltGames | 独立游戏与实用创意工具团队">
+  <meta property="og:description" content="探索 KoltGames 打造的轻量休闲游戏、免费在线表情包转 GIF 工具，以及动图处理与小游戏设计手记。">
+  <meta property="og:url" content="https://koltgames.com/">
+  <title>KoltGames | 独立游戏与实用创意工具团队</title>
   <style>
     :root {
       --ink: #14263d;
       --ink-soft: #29425b;
+      --ink-muted: #526981;
       --sky: #16b9df;
+      --sky-dark: #078aa9;
       --sky-light: #dff8fb;
       --yellow: #ffc52b;
       --coral: #ff715b;
       --cream: #ffffff;
+      --surface: #f7fafd;
       --white: #ffffff;
       --line: rgba(20, 38, 61, 0.14);
       --shadow: 0 16px 42px rgba(20, 38, 61, 0.08);
@@ -28,8 +36,9 @@
       margin: 0;
       color: var(--ink);
       background: var(--cream);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; }
@@ -37,7 +46,7 @@
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
       box-shadow: 0 1px 0 var(--line);
@@ -48,6 +57,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1.25rem;
       width: min(1120px, calc(100% - 40px));
       min-height: 72px;
       margin: 0 auto;
@@ -58,31 +68,44 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .wordmark span { color: #079ec5; }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
       margin: 0;
       padding: 0;
       list-style: none;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .nav-links a {
-      padding: 0.5rem 0;
+      padding: 0.45rem 0;
       text-decoration: none;
-      opacity: 0.72;
+      opacity: 0.78;
       transition: color 180ms ease, opacity 180ms ease;
     }
 
     .nav-links a:hover,
-    .nav-links a:focus-visible { color: var(--yellow); opacity: 1; }
+    .nav-links a:focus-visible { color: var(--sky-dark); opacity: 1; }
+
+    .nav-pill {
+      padding: 0.45rem 0.95rem !important;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white) !important;
+      opacity: 1 !important;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible { background: var(--sky-dark); color: var(--white) !important; }
 
     .hero {
       position: relative;
@@ -105,18 +128,6 @@
       isolation: isolate;
     }
 
-    .hero-slide::before,
-    .hero-slide::after {
-      position: absolute;
-      z-index: -1;
-      display: block;
-      border: 3px solid rgba(22, 185, 223, 0.2);
-      border-radius: 50%;
-      content: "";
-    }
-
-    .hero-slide::before { width: 460px; height: 460px; top: -250px; left: -170px; }
-    .hero-slide::after { width: 620px; height: 620px; right: -310px; bottom: -390px; border-color: rgba(255, 113, 91, 0.2); }
     .hero-image-slide {
       display: block;
       aspect-ratio: 1920 / 650;
@@ -143,38 +154,13 @@
       border: 0;
     }
 
-    .hero-content { width: min(900px, 100%); text-align: center; }
-
-    .hero-logo {
-      display: block;
-      width: min(430px, 80vw);
-      height: auto;
-      margin: 0 auto 2rem;
-      filter: drop-shadow(0 20px 12px rgba(20, 38, 61, 0.2));
-    }
-
-    .hero-slide h2 {
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: clamp(2.5rem, 6vw, 5.5rem);
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-    }
-
     .eyebrow {
       margin: 0 0 0.75rem;
-      color: #078aa9;
+      color: var(--sky-dark);
       font-size: 0.8rem;
       font-weight: 900;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-    }
-
-    .hero p {
-      max-width: 560px;
-      margin: 1.2rem auto 0;
-      color: var(--ink-soft);
-      font-size: 1.08rem;
     }
 
     .hero-controls {
@@ -223,7 +209,13 @@
     .section {
       width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 7rem 0;
+      padding: 5.5rem 0;
+    }
+
+    .section-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
     .section-heading {
@@ -234,31 +226,32 @@
       margin-bottom: 2.5rem;
     }
 
+    .section-heading h1,
     .section-heading h2 {
       margin: 0;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      line-height: 1;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
       letter-spacing: -0.03em;
     }
 
-    .section-heading p { max-width: 370px; margin: 0; color: var(--ink-soft); }
+    .section-heading p { max-width: 420px; margin: 0; color: var(--ink-soft); }
 
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
 
     .project {
       position: relative;
       display: flex;
-      min-height: 280px;
+      min-height: 300px;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       padding: 2rem;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       background: #fbfcfe;
       box-shadow: var(--shadow);
     }
@@ -274,14 +267,16 @@
       content: "";
     }
 
-    .project:nth-child(2)::after { background: #fff0a7; }
+    .project:nth-child(2)::after { background: #d6f7e4; }
+    .project:nth-child(3)::after { background: #fff0a7; }
+    .project:nth-child(4)::after { background: #ffe4df; }
     .project-top { position: relative; z-index: 1; }
 
     .project-icon {
       display: block;
-      width: 104px;
-      height: 104px;
-      margin-bottom: 1.5rem;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1.25rem;
       border: 4px solid var(--white);
       border-radius: 24px;
       object-fit: cover;
@@ -290,22 +285,29 @@
 
     .project-tag {
       display: inline-flex;
-      margin-bottom: 1.25rem;
-      padding: 0.3rem 0.65rem;
+      margin-bottom: 1rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 999px;
       background: var(--sky-light);
       color: var(--ink-soft);
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
     }
 
-    .project:nth-child(2) .project-tag { background: #fff0a7; }
-    .project h3 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
-    .project p { max-width: 38ch; margin: 0.75rem 0 0; color: var(--ink-soft); }
-
     .project-tag.live { background: #d6f7e4; color: #0f6b45; }
+    .project h3 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+    .project p { max-width: 46ch; margin: 0.7rem 0 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+    .project-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.2rem;
+      margin-top: 1.5rem;
+    }
 
     .project-qrcode {
       position: relative;
@@ -313,8 +315,8 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin-top: 1.5rem;
-      padding: 1rem;
+      margin-top: 1.35rem;
+      padding: 0.95rem;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--white);
@@ -322,36 +324,80 @@
 
     .project-qrcode img {
       display: block;
-      width: 116px;
-      height: 116px;
+      width: 104px;
+      height: 104px;
       flex-shrink: 0;
       border-radius: 8px;
     }
 
     .project-qrcode-text { min-width: 0; }
-
-    .project-qrcode-text strong {
-      display: block;
-      margin-bottom: 0.25rem;
-      font-size: 0.98rem;
-    }
-
-    .project-qrcode-text span {
-      display: block;
-      color: var(--ink-soft);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
+    .project-qrcode-text strong { display: block; margin-bottom: 0.25rem; font-size: 0.96rem; }
+    .project-qrcode-text span { display: block; color: var(--ink-soft); font-size: 0.84rem; line-height: 1.5; }
 
     .project-link {
       position: relative;
       z-index: 1;
-      align-self: flex-start;
-      margin-top: 1.5rem;
       color: var(--ink);
-      font-weight: 900;
+      font-size: 0.94rem;
+      font-weight: 800;
       text-decoration-thickness: 2px;
       text-underline-offset: 0.25em;
+    }
+
+    .project-link:hover { color: var(--sky-dark); }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .guide-card:hover,
+    .guide-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--sky);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-meta {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      color: var(--sky-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .guide-card p {
+      margin: 0 0 1.15rem;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .guide-readmore {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     .about {
@@ -359,43 +405,43 @@
       grid-template-columns: 0.9fr 1.1fr;
       gap: 4rem;
       align-items: start;
-      padding-top: 2rem;
     }
 
-    .about h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; }
-    .about-copy { color: var(--ink-soft); font-size: 1.08rem; }
+    .about h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; }
+    .about-copy { color: var(--ink-soft); font-size: 1.04rem; }
     .about-copy p { margin-top: 0; }
 
     .principles {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
-      margin-top: 2rem;
+      margin-top: 1.75rem;
     }
 
     .principle { padding-top: 1rem; border-top: 3px solid var(--coral); }
     .principle:nth-child(2) { border-color: var(--yellow); }
     .principle:nth-child(3) { border-color: var(--sky); }
-    .principle strong { display: block; margin-bottom: 0.35rem; }
+    .principle strong { display: block; margin-bottom: 0.35rem; color: var(--ink); }
     .principle span { color: var(--ink-soft); font-size: 0.9rem; }
 
     .contact-band { background: #fff2d1; color: var(--ink); }
     .contact { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
-    .contact h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; }
-    .contact p { max-width: 520px; margin: 1rem 0 0; font-size: 1.05rem; }
+    .contact h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; }
+    .contact p { max-width: 540px; margin: 1rem 0 0; font-size: 1.02rem; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
 
     .button {
       display: inline-flex;
-      min-height: 48px;
+      min-height: 44px;
       align-items: center;
       justify-content: center;
-      padding: 0.7rem 1.15rem;
+      padding: 0.65rem 1.2rem;
       border: 2px solid var(--ink);
       border-radius: 999px;
       background: var(--ink);
       color: var(--white);
-      font-weight: 900;
+      font-size: 0.92rem;
+      font-weight: 800;
       text-decoration: none;
       transition: transform 180ms ease, background 180ms ease, color 180ms ease;
     }
@@ -406,29 +452,53 @@
     .button.secondary:hover,
     .button.secondary:focus-visible { background: var(--ink); color: var(--white); }
 
-    footer { padding: 2rem 1.25rem; background: var(--ink); color: rgba(255, 255, 255, 0.72); text-align: center; font-size: 0.85rem; }
+    .site-footer {
+      padding: 2.75rem 1.25rem;
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .footer-links a:hover { color: var(--yellow); text-decoration: underline; }
 
     @media (max-width: 720px) {
       .nav { width: min(100% - 28px, 1120px); min-height: 64px; }
       .wordmark { font-size: 1rem; }
-      .nav-links { gap: 0.9rem; font-size: 0.65rem; }
-      .hero { min-height: auto; }
-      .hero-track { height: auto; }
+      .nav-links { gap: 0.85rem; font-size: 0.74rem; }
       .hero-slide { aspect-ratio: 1920 / 650; padding: 0; }
-      .hero-image-slide { aspect-ratio: 1920 / 650; }
-      .hero-banner-image { height: auto; min-height: 0; object-fit: contain; }
       .hero-controls { bottom: 0.75rem; }
-      .hero-logo { width: min(350px, 84vw); }
-      .hero p { font-size: 1rem; }
-      .section { width: min(100% - 28px, 1120px); padding: 4.5rem 0; }
+      .section { width: min(100% - 28px, 1120px); padding: 3.75rem 0; }
       .section-heading { display: block; }
-      .section-heading p { margin-top: 1rem; }
-      .project-grid, .about, .principles, .contact { grid-template-columns: 1fr; }
+      .section-heading p { margin-top: 0.9rem; }
+      .project-grid, .guides-grid, .about, .principles, .contact { grid-template-columns: 1fr; }
       .project-qrcode { flex-direction: column; align-items: flex-start; text-align: left; }
-      .project-qrcode img { width: 132px; height: 132px; }
       .about { gap: 1.5rem; }
-      .principles { gap: 1.25rem; }
       .contact-actions { justify-content: flex-start; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -441,11 +511,13 @@
 <body id="top">
   <header class="site-header">
     <nav class="nav" aria-label="主导航">
-      <a class="wordmark" href="#top" aria-label="KoltGames 首页">Kolt<span>Games</span></a>
+      <a class="wordmark" href="/" aria-label="KoltGames 首页">Kolt<span>Games</span></a>
       <ul class="nav-links">
         <li><a href="#projects">作品</a></li>
-        <li><a href="#about">关于</a></li>
-        <li><a href="#contact">联系</a></li>
+        <li><a href="#guides">教程与手记</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a href="/contact.html">联系</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -455,7 +527,7 @@
       <div class="hero-track">
         <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-1">
           <img class="hero-banner-image" src="assets/banner-team.jpg" alt="KoltGames 团队介绍场景：猫咪 Logo、游戏设备和明亮户外世界" width="1920" height="900">
-          <h2 class="sr-only" id="hero-title-1">KoltGames 团队介绍</h2>
+          <h2 class="sr-only" id="hero-title-1">KoltGames 独立游戏与创意工具团队</h2>
         </article>
 
         <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-2">
@@ -469,7 +541,7 @@
         </article>
 
         <article class="hero-slide hero-image-slide" aria-labelledby="hero-title-4">
-          <img class="hero-banner-image" src="assets/banner-Jigsaw.jpg" alt="大千拼图游戏场景" width="1920" height="900">
+          <img class="hero-banner-image" src="assets/banner-Jigsaw.jpg" alt="大千拼图游戏场景：中国风山河美景拼图" width="1920" height="900">
           <h2 class="sr-only" id="hero-title-4">大千拼图</h2>
         </article>
       </div>
@@ -490,24 +562,42 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Selected work</p>
-          <h2 id="projects-title">Our projects</h2>
+          <h1 id="projects-title">我们的工具与游戏作品</h1>
         </div>
-        <p>从小而精的工具，到正在成长中的游戏想法，我们把每一个项目都做得好玩、好用、值得分享。</p>
+        <p>从小而精的浏览器实用工具，到轻松耐玩的独立休闲游戏，我们坚持把每一个交互细节打磨到顺手好用。</p>
       </div>
 
       <div class="project-grid">
         <article class="project">
           <div class="project-top">
-            <img class="project-icon" src="assets/moka-flip-icon.png" alt="魔卡翻翻 Icon" width="512" height="512">
-            <span class="project-tag live">Game · 微信小游戏已上线</span>
-            <h3>魔卡翻翻</h3>
-            <p>一款围绕记忆、观察和节奏展开的轻量卡牌游戏。</p>
+            <img class="project-icon" src="assets/stickers-icon.jpg" alt="翁叔表情包转 GIF 工具图标" width="256" height="256">
+            <span class="project-tag live">Web 工具 · 免费在线</span>
+            <h3>翁叔表情包转 GIF</h3>
+            <p>支持将 Telegram 动态/视频贴纸（.tgs / .webm / .webp）、LINE 动态表情包（APNG）以及 X (Twitter) 帖子中的 GIF 动图，在浏览器本地通过 WebAssembly 批量转换为高清或微信适配版 GIF，并支持单张保存与 ZIP 打包。</p>
           </div>
-          <div class="project-qrcode">
-            <img src="assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="344" height="344">
-            <div class="project-qrcode-text">
-              <strong>微信扫码即玩</strong>
-              <span>打开微信扫一扫，无需下载，直接开始游戏。</span>
+          <div class="project-actions">
+            <a class="button" href="https://stickers.koltgames.com/">立即免费使用 ↗</a>
+            <a class="project-link" href="/guides/sticker-to-gif-guide.html">查看完整教程 →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <img class="project-icon" src="assets/moka-flip-icon.png" alt="魔卡翻翻 Icon" width="512" height="512">
+            <span class="project-tag live">微信小游戏 · 已上线</span>
+            <h3>魔卡翻翻</h3>
+            <p>一款围绕记忆、观察和连击节奏展开的轻量魔法主题卡牌小游戏。单局 2 分钟即可轻松上手，兼顾解压翻牌反馈与进阶连锁策略。</p>
+          </div>
+          <div>
+            <div class="project-qrcode">
+              <img src="assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="344" height="344">
+              <div class="project-qrcode-text">
+                <strong>微信扫码即玩</strong>
+                <span>打开微信扫一扫，无需下载安装，直接体验。</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a class="project-link" href="/games/moka-flip.html">查看玩法介绍与高分技巧 →</a>
             </div>
           </div>
         </article>
@@ -515,22 +605,76 @@
         <article class="project">
           <div class="project-top">
             <img class="project-icon" src="assets/meow-morning-tea-icon.png" alt="喵记早茶 Icon" width="1024" height="1024">
-            <span class="project-tag">Game · In development</span>
+            <span class="project-tag">休闲游戏 · 作品档案</span>
             <h3>喵记早茶</h3>
-            <p>一款带着猫咪、早茶和日常故事展开的温暖休闲游戏。</p>
+            <p>围绕广式早茶文化、猫咪大厨与市井温情故事展开的模拟经营休闲游戏。通过点心研发、茶楼装扮与食客故事线，带来慢节奏的治愈体验。</p>
           </div>
-          <a class="project-link" href="#contact">Stay tuned for more ↗</a>
+          <div class="project-actions">
+            <a class="project-link" href="/games/meow-morning-tea.html">阅读世界观与玩法设计 →</a>
+          </div>
         </article>
 
         <article class="project">
           <div class="project-top">
             <img class="project-icon" src="assets/pinpin-shanhe-icon.jpg" alt="大千拼图 Icon" width="512" height="512">
-            <span class="project-tag">Game · In development</span>
+            <span class="project-tag">益智拼图 · 作品档案</span>
             <h3>大千拼图</h3>
-            <p>一款以山河美景为主题的中国风拼图游戏。</p>
+            <p>以中华名山大川与四季风物为灵感的国风拼图益智作品，结合磁吸手感、色彩分区辅助与图鉴收藏系统，让拼图过程兼具沉浸感与美学享受。</p>
           </div>
-          <a class="project-link" href="#contact">Stay tuned for more ↗</a>
+          <div class="project-actions">
+            <a class="project-link" href="/games/daqian-jigsaw.html">阅读美术风格与关卡设计 →</a>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section-surface" id="guides" aria-labelledby="guides-title">
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Guides &amp; Devlogs</p>
+            <h2 id="guides-title">教程与创作手记</h2>
+          </div>
+          <p>我们把表情包格式转换技巧、浏览器端音视频处理实践，以及独立小游戏的设计经验整理成公开指南，方便创作者与玩家随时查阅。</p>
+        </div>
+
+        <div class="guides-grid">
+          <a class="guide-card" href="/guides/sticker-to-gif-guide.html">
+            <div>
+              <span class="guide-meta">使用教程 · 表情包工具</span>
+              <h3>Telegram、LINE 与 X (Twitter) 表情包转 GIF 完整指南</h3>
+              <p>详细拆解三大平台贴纸链接的获取方式、常见文件格式（TGS、WEBM、APNG、MP4）的区别，以及如何在浏览器一键导出透明或聊天适配版 GIF。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+
+          <a class="guide-card" href="/guides/wechat-gif-optimization.html">
+            <div>
+              <span class="guide-meta">实用技巧 · 画质与体积</span>
+              <h3>微信自定义表情 GIF 规范与压缩实战：清晰度、透明边与体积平衡</h3>
+              <p>为什么有些表情导入微信会失败或出现锯齿白边？从 256 色调色板、帧率取舍、分辨率设定到透明通道处理，一次讲清高效压缩方法。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+
+          <a class="guide-card" href="/guides/browser-wasm-ffmpeg.html">
+            <div>
+              <span class="guide-meta">工程实践 · WebAssembly</span>
+              <h3>零服务器纯前端转码：用 FFmpeg.wasm 与 Lottie 在浏览器本地生成 GIF</h3>
+              <p>分享「翁叔表情包转 GIF」背后的前端架构：如何避免高分屏 DPR 裁剪、如何在无服务器转码前提下兼顾隐私安全与导出速度。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+
+          <a class="guide-card" href="/guides/indie-game-design-notes.html">
+            <div>
+              <span class="guide-meta">独立开发 · 游戏设计</span>
+              <h3>轻量休闲小游戏设计手记：从《魔卡翻翻》看核心循环与正反馈打磨</h3>
+              <p>复盘我们在小游戏立项、三分钟局内节奏、视听动效反馈以及美术识别度上踩过的坑与实用设计原则。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -540,11 +684,15 @@
         <h2 id="about-title">Small team.<br>Big curiosity.</h2>
       </div>
       <div class="about-copy">
-        <p>KoltGames 由热爱游戏、设计和折腾新点子的独立创作者组成。我们相信好作品不必复杂，但一定要有自己的性格。</p>
+        <p>KoltGames 是一支由独立游戏开发者与工具创作者组成的小团队。我们既打磨能随时打开玩两局的轻量休闲游戏，也围绕日常创作与沟通痛点打造免费的在线效率工具。</p>
+        <p>我们相信好作品不必堆砌复杂功能，关键在于上手直观、响应轻快、尊重用户隐私，并且让每一次使用都带有一点轻松愉快的温度。</p>
         <div class="principles" aria-label="团队理念">
-          <div class="principle"><strong>Play first</strong><span>先找到真正好玩的感觉。</span></div>
-          <div class="principle"><strong>Make it clear</strong><span>让每一次互动都自然顺手。</span></div>
-          <div class="principle"><strong>Ship with care</strong><span>把细节打磨到值得交付。</span></div>
+          <div class="principle"><strong>Play first</strong><span>先验证真正有趣且顺手的核心体验。</span></div>
+          <div class="principle"><strong>Make it clear</strong><span>保持界面克制清晰，减少多余学习成本。</span></div>
+          <div class="principle"><strong>Ship with care</strong><span>注重隐私与兼容细节，把作品打磨到值得分享。</span></div>
+        </div>
+        <div class="project-actions">
+          <a class="project-link" href="/about.html">了解更多关于 KoltGames →</a>
         </div>
       </div>
     </section>
@@ -553,17 +701,31 @@
       <div class="section contact">
         <div>
           <p class="eyebrow">Stay in touch</p>
-          <h2 id="contact-title">Let's make something fun.</h2>
-          <p>有合作想法、项目反馈或其他问题，欢迎通过邮箱联系我们。</p>
+          <h2 id="contact-title">欢迎交流与合作</h2>
+          <p>无论是《魔卡翻翻》的玩家建议、「翁叔表情包转 GIF」的格式兼容反馈，还是商务与独立游戏交流，都欢迎随时来信。</p>
         </div>
         <div class="contact-actions">
           <a class="button" href="mailto:wenggx@gmail.com">wenggx@gmail.com</a>
+          <a class="button secondary" href="/contact.html">查看联系说明</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© 2026 KoltGames. Made with curiosity and care.</footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links" aria-label="页脚导航">
+        <li><a href="/">首页</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script>
     (() => {

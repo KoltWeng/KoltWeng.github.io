@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="技术复盘：如何基于 WebAssembly、FFmpeg.wasm 与 lottie-web 在浏览器本地实现 Telegram、LINE、X 表情包转 GIF，并解决高分屏 DPR 裁剪问题。">
+  <link rel="canonical" href="https://koltgames.com/guides/browser-wasm-ffmpeg.html">
+  <title>零服务器纯前端转码：FFmpeg.wasm 与 Lottie 实战 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/#guides" aria-current="page">教程与手记</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a href="/contact.html">联系</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/#guides">教程与手记</a>
+      <span>/</span>
+      <span>零服务器纯前端转码实践</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">工程实践 · WebAssembly</p>
+      <h1>零服务器纯前端转码：用 FFmpeg.wasm 与 Lottie 在浏览器本地生成 GIF</h1>
+      <p class="article-lead">传统的在线格式转换站需要昂贵的转码服务器，不仅高峰期排队慢，还涉及用户文件上传的隐私顾虑。本文复盘我们在构建「翁叔表情包转 GIF」时采用纯浏览器端架构的思路与踩坑记录。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 11 月 30 日</span>
+        <span>阅读约 6 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、为什么要把转码放到浏览器本地？</h2>
+      <p>一套完整的 Telegram 或 LINE 贴纸包往往包含 24 到 40 张动图。如果全部放在中心服务器用 FFmpeg 渲染，只要同时有几十位用户点击导出，CPU 就会瞬间打满，带宽成本也会随之飙升。更重要的是，把计算留在客户端有三个显而易见的优势：</p>
+      <ul>
+        <li><strong>天然的隐私保护</strong>：服务端只需轻量的元数据解析与跨域流式代理，所有解码、缩放、调色板计算与 ZIP 打包都在用户的内存里完成，服务端不落盘、不留存任何用户导出结果。</li>
+        <li><strong>无需排队</strong>：每位用户使用的是自己电脑或手机的本地算力，访问人数再多也不会互相抢占转码队列。</li>
+        <li><strong>部署极简</strong>：前端静态资源与轻量 API 直接托管在 Cloudflare Workers 边缘节点，全球访问延迟极低。</li>
+      </ul>
+
+      <h2>二、三种异构素材的分流渲染管线</h2>
+      <p>为了让不同格式的贴纸都能以最快速度出图，我们没有把所有格式都一股脑塞进 FFmpeg，而是设计了三条专用转换管线：</p>
+      <ol>
+        <li><strong>Telegram <code>.tgs</code> 矢量贴纸</strong>：先用 <code>pako</code> 解压 gzip 拿到 Lottie JSON，再用 <code>lottie-web</code> 的 Canvas 渲染器逐帧绘制到离屏 <code>&lt;canvas&gt;</code>，最后通过轻量 GIF 编码器（<code>gifenc</code>）直接压成透明 GIF。这条链路无需启动重型 FFmpeg，一张图往往不到 1 秒即可完成。</li>
+        <li><strong>LINE <code>APNG</code> 动态贴纸</strong>：在浏览器端解压 LINE 贴纸包，利用 <code>upng-js</code> 精确解析每一帧 RGBA 像素与延迟毫秒数，再经量化与编码输出 GIF，完整保留原版动画节奏。</li>
+        <li><strong>Telegram <code>.webm</code> 与 X <code>.mp4</code></strong>：这类视频流交给单线程版 <code>@ffmpeg/ffmpeg</code>（WASM）处理，使用 <code>palettegen</code> + <code>paletteuse</code> 两段滤镜确保色彩还原。</li>
+      </ol>
+
+      <h2>三、两个真实踩坑与修复经验</h2>
+      <h3>坑 1：Retina 高分屏下 <code>.tgs</code> 导出 GIF 画面被裁掉 75%</h3>
+      <p>在 MacBook Retina（<code>devicePixelRatio = 2</code>）或 iPhone（<code>devicePixelRatio = 3</code>）上测试时，我们曾遇到过一个非常隐蔽的 Bug：桌面端脚本导出完全正常，但网页版导出的 Telegram 矢量表情却只显示左上角一小块。</p>
+      <p>排查 <code>lottie-web</code> 源码后才定位到根因：只要调用 <code>loadAnimation</code> 时传入了 DOM <code>container</code>，内部的 <code>CanvasRenderer</code> 就会自动读取 <code>window.devicePixelRatio</code>，把画布缩放矩阵放大 2 倍或 3 倍；如果业务代码随后手动把 <code>canvas.width</code> 改回 <code>512</code>，却没有同步重建变换矩阵，整张图就会被放大裁剪。</p>
+      <p><strong>最终解法</strong>：不再把 canvas 挂载进 DOM 容器，而是手动创建固定尺寸的离屏 <code>&lt;canvas&gt;</code>，直接将 <code>context: ctx</code> 和 <code>dpr: 1</code> 传给 <code>rendererSettings</code>，并在 <code>DOMLoaded</code> 后显式调用 <code>anim.resize(size, size)</code>，逐帧绘制前执行 <code>clearRect</code>。修复后在所有高分屏设备上都能得到像素级完整的居中画面。</p>
+
+      <h3>坑 2：单线程 FFmpeg.wasm 与跨域生态的兼容性</h3>
+      <p>多线程版 <code>ffmpeg.wasm</code> 依赖 <code>SharedArrayBuffer</code>，必须开启严格的 <code>COOP / COEP</code> 响应头，但这会阻断大量第三方脚本与嵌入资源。经过权衡，表情包动图单张通常只有 1–3 秒，采用<strong>单线程核心版 FFmpeg.wasm</strong> 已经能在几秒内完成编码，同时与现代浏览器及标准广告/统计脚本保持 100% 兼容。</p>
+      <p>另外对于 Telegram 的 <code>.webm</code> 视频贴纸，我们在调用 FFmpeg 时会优先传入 <code>-c:v libvpx-vp9</code> 解码器来保留 Alpha 透明通道，遇到极少数非 VP9 编码文件再自动回退默认解码器，并严格检查每次执行的返回码，避免静默产出损坏文件。</p>
+
+      <div class="cta-box">
+        <div>
+          <h3>体验纯浏览器本地转换的速度与画质</h3>
+          <p>打开翁叔表情包转 GIF，粘贴任意 Telegram / LINE / X 链接即可实测。</p>
+        </div>
+        <a class="button" href="https://stickers.koltgames.com/">立即体验工具 ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

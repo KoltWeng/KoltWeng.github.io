@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="详细教程：如何获取 Telegram、LINE 与 X (Twitter) 表情包链接，并在浏览器本地无损批量转换为透明背景或微信适配 GIF 动图。">
+  <link rel="canonical" href="https://koltgames.com/guides/sticker-to-gif-guide.html">
+  <title>Telegram、LINE 与 X (Twitter) 表情包转 GIF 完整指南 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/#guides" aria-current="page">教程与手记</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a href="/contact.html">联系</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/#guides">教程与手记</a>
+      <span>/</span>
+      <span>表情包转 GIF 完整指南</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">使用教程 · 动图工具</p>
+      <h1>Telegram、LINE 与 X (Twitter) 表情包转 GIF 完整指南</h1>
+      <p class="article-lead">不同社交平台的动态贴纸采用了完全不同的底层封装格式。本文带你快速区分 TGS、WEBM、APNG 与 MP4，并一步步演示如何在浏览器本地批量导出为通用 GIF。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 11 月 30 日</span>
+        <span>阅读约 5 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、为什么各平台的动态表情不能直接存成 GIF？</h2>
+      <p>很多人在 Telegram、LINE 或 X (Twitter) 上看到喜欢的动图，右键保存后却发现既不能直接导入微信表情，也无法在相册里正常播放。根本原因在于，为了节省带宽和保证高帧率清晰度，各大平台几乎都已经放弃了古老的 GIF 格式，转而采用各自的新一代动画方案：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>常见原始格式</th>
+            <th>特点说明</th>
+            <th>转换难点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Telegram 矢量贴纸</td>
+            <td><code>.tgs</code>（gzip 压缩的 Lottie JSON）</td>
+            <td>纯矢量路径动画，体积通常仅几十 KB，任意缩放不失真</td>
+            <td>需要按帧渲染到 Canvas 并正确处理高分屏 DPR 与透明通道</td>
+          </tr>
+          <tr>
+            <td>Telegram 视频贴纸</td>
+            <td><code>.webm</code>（VP9 + Alpha）</td>
+            <td>支持 30fps 视频与透明边缘，适合手绘与像素动图</td>
+            <td>部分默认解码器会丢失透明层，需要指定 VP9 Alpha 解码</td>
+          </tr>
+          <tr>
+            <td>Telegram 静态贴纸</td>
+            <td><code>.webp</code></td>
+            <td>轻量高压缩率静态图，带完整透明背景</td>
+            <td>需转为通用格式以兼容微信自定义表情导入</td>
+          </tr>
+          <tr>
+            <td>LINE 动态贴纸</td>
+            <td><code>APNG</code>（动画 PNG）</td>
+            <td>24 位真彩色 + 完整 8 位透明通道，画质极高</td>
+            <td>需要将逐帧 APNG 重采样为 256 色自适应调色板 GIF</td>
+          </tr>
+          <tr>
+            <td>X (Twitter) 帖子 GIF</td>
+            <td><code>.mp4</code>（无声循环视频）</td>
+            <td>X 页面标注为“GIF”的动图，底层实际全部是 H.264 MP4</td>
+            <td>需先解析帖子媒体地址，再生成高质量调色板 GIF</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>二、如何正确复制各平台的链接？</h2>
+      <h3>1. Telegram 贴纸包 / 自定义 Emoji 链接</h3>
+      <ol>
+        <li>在 Telegram 手机端或桌面端中，点击任意一张喜欢的贴纸，弹出整套贴纸包预览窗口。</li>
+        <li>点击右上角的<strong>分享图标</strong>或“复制链接（Copy Link）”。</li>
+        <li>得到的链接通常形如 <code>https://t.me/addstickers/PackName</code> 或 <code>https://t.me/addemoji/PackName</code>。</li>
+      </ol>
+
+      <h3>2. LINE 商店表情包链接</h3>
+      <ol>
+        <li>打开 <a href="https://store.line.me/" target="_blank" rel="noopener noreferrer">LINE STORE</a> 网页版，搜索你喜欢的动态贴纸或特效贴纸。</li>
+        <li>直接复制浏览器地址栏中的商品详情页网址，形如 <code>https://store.line.me/stickershop/product/12345678/zh-Hant</code>。</li>
+        <li>注意：只有包含动画的 LINE 表情包才需要动图转换；静态贴纸包页面会有明确提示。</li>
+      </ol>
+
+      <h3>3. X (Twitter) 帖子中的 GIF 动图</h3>
+      <ol>
+        <li>找到包含 GIF（左下角带有 <code>GIF</code> 标识）的公开推文。</li>
+        <li>点击推文下方的分享按钮，选择“复制链接”，得到形如 <code>https://x.com/username/status/1234567890</code> 的网址。</li>
+        <li>工具会自动识别并提取帖子里的循环 GIF 媒体，跳过普通长视频和静态照片。</li>
+      </ol>
+
+      <h2>三、使用「翁叔表情包转 GIF」的四个步骤</h2>
+      <ol>
+        <li><strong>粘贴链接</strong>：打开 <a href="https://stickers.koltgames.com/">stickers.koltgames.com</a>，将上面复制好的链接粘贴到顶部输入框，界面会自动识别对应平台图标。</li>
+        <li><strong>选择画质预设</strong>：
+          <ul>
+            <li><strong>原画质模式</strong>：保留较高分辨率（如 512px）与更流畅的帧率，适合做素材归档、设计参考或发送到不限体积的聊天软件。</li>
+            <li><strong>聊天 / 微信适配模式</strong>：自动将尺寸收敛到 360px 附近并优化帧率与调色板，尽量把单张 GIF 控制在微信自定义表情的体积上限内。</li>
+          </ul>
+        </li>
+        <li><strong>等待浏览器本地转换</strong>：点击“开始转换”后，页面会通过 WebAssembly 在你的电脑或手机浏览器内部逐张完成解码和 GIF 生成，无需等待远程队列，也不会把结果上传到任何服务器。</li>
+        <li><strong>预览并导出</strong>：转换完成后可以直接点击单张缩略图预览和单独下载，也可以点击右上角一键打包导出整套 <code>.zip</code> 压缩包。</li>
+      </ol>
+
+      <div class="callout">
+        <strong>小提示：首次使用为什么会稍等几秒？</strong>
+        <p>当遇到视频贴纸（<code>.webm</code>）或 X 帖子动图（<code>.mp4</code>）时，浏览器需要首次加载 <code>ffmpeg.wasm</code> 核心引擎（约几十 MB，之后会被浏览器缓存）。后续再次转换就会快得多。</p>
+      </div>
+
+      <h2>四、常见问题排查</h2>
+      <ul>
+        <li><strong>转换出的 GIF 导入微信提示“图片过大”怎么办？</strong> 请切换到“聊天/微信适配”预设重新导出，或进一步阅读我们的 <a href="/guides/wechat-gif-optimization.html">微信表情包 GIF 规范与压缩实战</a>。</li>
+        <li><strong>手机浏览器下载 ZIP 后怎么导入微信？</strong> 在 iOS“文件”或安卓文件管理器中解压 ZIP，将单张 <code>.gif</code> 保存到系统相册，再在微信聊天框的「自定义表情（爱心图标）→ + 号」中选中添加即可。</li>
+        <li><strong>版权与使用范围提醒：</strong> 工具仅用于个人学习与合法格式转换，所有表情包与动图版权均归原作者与所属平台所有，请勿用于未经授权的商业用途。</li>
+      </ul>
+
+      <div class="cta-box">
+        <div>
+          <h3>马上试试浏览器本地一键转换</h3>
+          <p>支持 Telegram / LINE / X，无需安装客户端，免费开放使用。</p>
+        </div>
+        <a class="button" href="https://stickers.koltgames.com/">打开翁叔表情包转 GIF ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KoltGames 独立小游戏开发复盘：如何设计 2 分钟单局循环、爽快的视听正反馈、清晰的卡面识别度与轻量休闲玩法。">
+  <link rel="canonical" href="https://koltgames.com/guides/indie-game-design-notes.html">
+  <title>轻量休闲小游戏设计手记：核心循环与正反馈打磨 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/#guides" aria-current="page">教程与手记</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a href="/contact.html">联系</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/#guides">教程与手记</a>
+      <span>/</span>
+      <span>轻量休闲小游戏设计手记</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">独立开发 · 游戏设计</p>
+      <h1>轻量休闲小游戏设计手记：从《魔卡翻翻》看核心循环与正反馈打磨</h1>
+      <p class="article-lead">小游戏的魅力往往不在庞大系统，而在前 30 秒就能让玩家进入心流的节奏感。这篇手记整理了 KoltGames 在开发微信小游戏与休闲原型时沉淀下来的四条设计经验。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 11 月 30 日</span>
+        <span>阅读约 5 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、把第一局“理解成本”压缩到 10 秒以内</h2>
+      <p>移动端玩家打开一款微信小游戏，通常正处于通勤、排队或午休的碎片时间里。如果在进入玩法前先弹出三页长篇教程，大部分玩家还没看到卡牌就会直接关闭。</p>
+      <p>在设计 <a href="/games/moka-flip.html">《魔卡翻翻》</a> 时，我们删掉了繁琐的新手遮罩，改为让第一关本身就是教程：牌桌数量少、图案对比鲜明、翻牌与配对消除的视觉因果一眼就能看懂。等玩家自然完成前两三次成功配对、建立起信心之后，再逐步引入连击计分与更高密度的牌阵。</p>
+
+      <h2>二、翻牌的“手感”来自 150 毫秒内的微交互</h2>
+      <p>同样的记忆翻牌规则，为什么有些作品玩起来像在做题，有些却让人停不下来？答案藏在微小的动画曲线和声音反馈里：</p>
+      <ul>
+        <li><strong>弹性翻转曲线</strong>：卡牌在点击瞬间先微幅抬起放大，再沿 Y 轴完成轻快翻转，避免生硬的线性切图。</li>
+        <li><strong>连击递增音高</strong>：连续命中配对时，消除音效的音阶逐级升高，配合粒子星光与分数跳动，让大脑在没有文字提示的情况下也能直接感受到“我在连击中”。</li>
+        <li><strong>容错不惩罚节奏</strong>：翻错两张牌时，停留时间足够玩家记清图案（约 0.5–0.7 秒），随后迅速优雅盖回，绝不拖泥带水打断下一手操作。</li>
+      </ul>
+
+      <h2>三、小屏幕里的色彩与轮廓辨识度</h2>
+      <p>在手机竖屏里，一张卡牌或一块拼图在屏幕上的物理尺寸往往只有一两厘米。如果图案细节过多、色相过于接近，玩家很容易产生视觉疲劳。</p>
+      <p>因此无论是《魔卡翻翻》里的魔法元素图标，还是 <a href="/games/meow-morning-tea.html">《喵记早茶》</a> 中的虾饺、叉烧包与猫咪厨师，我们都会在设计阶段强制做一次<strong>“缩略图剪影测试”</strong>——把图标缩小到 48×48 像素甚至转成黑白剪影，只有一眼仍能区分彼此的造型才会被保留下来。</p>
+
+      <h2>四、单局克制，长线靠“温情与收藏感”留人</h2>
+      <p>我们不喜欢用强迫在线或焦虑倒计时来绑架玩家。对于碎片休闲作品，更健康的结构是<strong>短局强反馈 + 长线轻收藏</strong>：比如在 <a href="/games/daqian-jigsaw.html">《大千拼图》</a> 的设计中，每完成一幅山河画卷就会解锁对应的风物图鉴卡片，玩家随时可以放下、随时可以回来接着拼，不给日常增添负担。</p>
+
+      <div class="cta-box">
+        <div>
+          <h3>体验我们已上线的作品《魔卡翻翻》</h3>
+          <p>查看玩法介绍、高分连击思路与微信扫码入口。</p>
+        </div>
+        <a class="button" href="/games/moka-flip.html">查看魔卡翻翻详情 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
