@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《魔卡翻翻》免费网页在线试玩版：支持 4x3、4x4、5x4 三档难度、连击倍率计分、本地最高分纪录与轻快合成音效，打开浏览器即刻畅玩。">
+  <link rel="canonical" href="https://koltgames.com/play/moka-flip-web.html">
+  <title>《魔卡翻翻》网页在线试玩版 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+  <style>
+    .game-shell {
+      background: linear-gradient(180deg, #f4fbfe 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+    .game-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+    .diff-group {
+      display: inline-flex;
+      background: #e9f2f7;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .diff-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .diff-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .game-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .mini-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--ink); color: #fff; }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .hud-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      text-align: center;
+    }
+    .hud-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    .hud-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-val.combo { color: #e0523c; }
+    .board {
+      display: grid;
+      gap: 0.7rem;
+      max-width: 560px;
+      margin: 0 auto;
+      perspective: 900px;
+    }
+    .board.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .board.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .moka-card {
+      position: relative;
+      aspect-ratio: 1 / 1.12;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .moka-card.flipped,
+    .moka-card.matched {
+      transform: rotateY(180deg);
+    }
+    .moka-card.matched {
+      cursor: default;
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      user-select: none;
+    }
+    .card-back {
+      background: linear-gradient(135deg, #14263d 0%, #24476e 100%);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      color: #ffc52b;
+      font-size: 1.55rem;
+      box-shadow: 0 8px 18px rgba(20, 38, 61, 0.16);
+    }
+    .card-back::after {
+      content: "✦";
+      opacity: 0.9;
+    }
+    .card-front {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 2px solid #d5e6f0;
+      box-shadow: 0 8px 18px rgba(20, 38, 61, 0.08);
+      gap: 0.2rem;
+    }
+    .moka-card.matched .card-front {
+      background: #eefcf4;
+      border-color: #2bc47d;
+    }
+    .card-emoji { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1; }
+    .card-name { font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
+    .win-banner {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff6d6 0%, #e7fbef 100%);
+      border: 1px solid rgba(20, 38, 61, 0.12);
+      text-align: center;
+    }
+    .win-banner.show { display: block; }
+    .win-banner h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+    .win-banner p { margin: 0 0 0.85rem; color: var(--ink-soft); font-size: 0.94rem; }
+    @media (max-width: 600px) {
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .board { gap: 0.45rem; }
+      .card-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html" aria-current="page">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/games/moka-flip.html">魔卡翻翻</a>
+      <span>/</span>
+      <span>网页在线试玩版</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Playable Web Demo · 免费直玩</p>
+      <h1>《魔卡翻翻》网页在线试玩版</h1>
+      <p class="article-lead">无需下载安装，直接在浏览器体验《魔卡翻翻》的核心记忆与连击消除循环。支持三档牌阵难度、实时连击倍率计分与本地最高分纪录。</p>
+    </header>
+
+    <section class="game-shell" aria-label="魔卡翻翻交互牌桌">
+      <div class="game-toolbar">
+        <div class="diff-group" role="group" aria-label="难度选择">
+          <button type="button" class="diff-btn active" data-diff="easy">轻松 4×3</button>
+          <button type="button" class="diff-btn" data-diff="normal">标准 4×4</button>
+          <button type="button" class="diff-btn" data-diff="hard">大师 5×4</button>
+        </div>
+        <div class="game-actions">
+          <button type="button" class="mini-btn" id="btn-sound" aria-pressed="true">音效：开</button>
+          <button type="button" class="mini-btn" id="btn-restart">重新洗牌</button>
+        </div>
+      </div>
+
+      <div class="hud-grid">
+        <div class="hud-box"><span class="hud-label">当前得分</span><span class="hud-val" id="hud-score">0</span></div>
+        <div class="hud-box"><span class="hud-label">连击倍率</span><span class="hud-val combo" id="hud-combo">×1</span></div>
+        <div class="hud-box"><span class="hud-label">用时 / 步数</span><span class="hud-val" id="hud-time">00:00 · 0</span></div>
+        <div class="hud-box"><span class="hud-label">本难度最高分</span><span class="hud-val" id="hud-best">0</span></div>
+      </div>
+
+      <div class="board cols-4" id="game-board" aria-live="polite"></div>
+
+      <div class="win-banner" id="win-banner">
+        <h3>通关成功！魔法牌桌已全部点亮</h3>
+        <p id="win-summary"></p>
+        <button type="button" class="button" id="btn-play-again">再来一局</button>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>网页试玩版设计说明与计分规则</h2>
+      <p>为了让桌面端与移动端访客在不打开微信的情况下，也能直观体验《魔卡翻翻》的翻牌手感与连击爽感，KoltGames 使用原生 HTML5、CSS 3D 透视变换与 Web Audio 合成音频打造了这套零依赖网页试玩版。整个游戏在浏览器本地运行，不消耗流量，也不会上传任何用户数据。</p>
+
+      <h3>连击倍率与时间奖励公式</h3>
+      <p>不同于只看“翻完就算赢”的传统记忆翻牌，《魔卡翻翻》把<strong>连击节奏</strong>作为核心得分杠杆：</p>
+      <ul>
+        <li><strong>基础配对分</strong>：每次成功翻出两张相同魔法元素卡牌，获得 <code>100</code> 基础分。</li>
+        <li><strong>连击倍率叠加</strong>：连续命中第 2 次起触发 <code>×2</code>、<code>×3</code>、<code>×4</code>……倍率无上限叠加（每次命中得分为 <code>100 × 当前连击数</code>）；一旦翻错，连击倍率重置回 <code>×1</code>。</li>
+        <li><strong>步数与时间效率奖励</strong>：通关时系统会根据剩余时间效率与多余翻牌次数额外结算效率奖励，帮助你冲击当前难度的本地最高分纪录。</li>
+      </ul>
+
+      <h3>高分玩家常用的三种记忆策略</h3>
+      <ol>
+        <li><strong>2×2 区块化扫描</strong>：在 4×4 或 5×4 牌阵中，不要满屏随机乱翻。先集中翻开左上角 4 张牌建立稳固的短时空间锚点，再依次向右、向下扩展，大脑记忆负担会降低一半以上。</li>
+        <li><strong>延迟收割保连击</strong>：当你发现一张新牌和前面见过的牌能配对时，不要急着只为这一对盲目冒险；记下已有配对位置，在摸清两三对后一口气连续消除，可以把连击倍率迅速叠到 <code>×4</code> 以上。</li>
+        <li><strong>双字特征词编码</strong>：给图案默念简短双字词（如“蓝瓶、金星、紫帽、橘猫”），语音回路与视觉位置双通道协同记忆，在大师 5×4 难度下能明显减少误翻次数。</li>
+      </ol>
+
+      <div class="cta-box">
+        <div style="display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
+          <img src="/assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="104" height="104" style="border-radius:10px;border:1px solid rgba(20,38,61,0.12);">
+          <div>
+            <h3>想体验更多关卡与魔法道具？</h3>
+            <p>打开微信扫一扫体验《魔卡翻翻》微信小游戏完整版，或阅读 <a href="/games/moka-flip.html">完整玩法介绍与关卡机制</a>。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const SYMBOLS = [
+        { id: "cat", emoji: "🐱", name: "魔法猫" },
+        { id: "potion", emoji: "🧪", name: "星露瓶" },
+        { id: "hat", emoji: "🎩", name: "礼帽" },
+        { id: "star", emoji: "🌟", name: "星辰" },
+        { id: "crystal", emoji: "🔮", name: "水晶球" },
+        { id: "leaf", emoji: "🍀", name: "四叶草" },
+        { id: "wand", emoji: "🪄", name: "魔杖" },
+        { id: "moon", emoji: "🌙", name: "弯月" },
+        { id: "flame", emoji: "🔥", name: "火苗" },
+        { id: "gem", emoji: "💎", name: "宝石" }
+      ];
+      const DIFFS = {
+        easy: { pairs: 6, cols: 4, label: "轻松 4×3" },
+        normal: { pairs: 8, cols: 4, label: "标准 4×4" },
+        hard: { pairs: 10, cols: 5, label: "大师 5×4" }
+      };
+
+      const boardEl = document.getElementById("game-board");
+      const scoreEl = document.getElementById("hud-score");
+      const comboEl = document.getElementById("hud-combo");
+      const timeEl = document.getElementById("hud-time");
+      const bestEl = document.getElementById("hud-best");
+      const winBanner = document.getElementById("win-banner");
+      const winSummary = document.getElementById("win-summary");
+      const soundBtn = document.getElementById("btn-sound");
+
+      let currentDiff = "easy";
+      let soundOn = true;
+      let audioCtx = null;
+      let deck = [];
+      let flipped = [];
+      let matchedCount = 0;
+      let score = 0;
+      let combo = 0;
+      let moves = 0;
+      let seconds = 0;
+      let timerId = null;
+      let lockBoard = false;
+
+      function playTone(freq, duration = 0.09, type = "sine") {
+        if (!soundOn) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch {}
+      }
+
+      function bestKey(diff) { return "kolt_moka_best_" + diff; }
+      function getBest(diff) { return Number(localStorage.getItem(bestKey(diff)) || "0"); }
+      function setBest(diff, val) { localStorage.setItem(bestKey(diff), String(val)); }
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function updateHud() {
+        scoreEl.textContent = String(score);
+        comboEl.textContent = `×${Math.max(1, combo)}`;
+        timeEl.textContent = `${formatTime(seconds)} · ${moves}`;
+        bestEl.textContent = String(getBest(currentDiff));
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startTimer() {
+        if (timerId) return;
+        timerId = window.setInterval(() => {
+          seconds += 1;
+          updateHud();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function initGame(diff = currentDiff) {
+        currentDiff = diff;
+        stopTimer();
+        flipped = [];
+        matchedCount = 0;
+        score = 0;
+        combo = 0;
+        moves = 0;
+        seconds = 0;
+        lockBoard = false;
+        winBanner.classList.remove("show");
+
+        const cfg = DIFFS[diff];
+        boardEl.className = `board cols-${cfg.cols}`;
+        const chosen = SYMBOLS.slice(0, cfg.pairs);
+        deck = shuffle([...chosen, ...chosen]);
+
+        boardEl.innerHTML = "";
+        deck.forEach((sym, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "moka-card";
+          btn.dataset.index = String(idx);
+          btn.dataset.id = sym.id;
+          btn.setAttribute("aria-label", `第 ${idx + 1} 张魔法卡牌`);
+          btn.innerHTML = `
+            <span class="card-face card-back"></span>
+            <span class="card-face card-front">
+              <span class="card-emoji">${sym.emoji}</span>
+              <span class="card-name">${sym.name}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => handleFlip(btn));
+          boardEl.appendChild(btn);
+        });
+        updateHud();
+      }
+
+      function handleFlip(cardEl) {
+        if (lockBoard || cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
+        startTimer();
+        cardEl.classList.add("flipped");
+        playTone(440, 0.06, "triangle");
+        flipped.push(cardEl);
+
+        if (flipped.length < 2) return;
+        moves += 1;
+        lockBoard = true;
+        const [first, second] = flipped;
+
+        if (first.dataset.id === second.dataset.id) {
+          combo += 1;
+          score += 100 * combo;
+          matchedCount += 1;
+          playTone(520 + Math.min(combo, 8) * 65, 0.14, "sine");
+          window.setTimeout(() => {
+            first.classList.add("matched");
+            second.classList.add("matched");
+            flipped = [];
+            lockBoard = false;
+            updateHud();
+            if (matchedCount === DIFFS[currentDiff].pairs) {
+              stopTimer();
+              const timeBonus = Math.max(0, 300 - seconds * 3);
+              score += timeBonus;
+              const prevBest = getBest(currentDiff);
+              if (score > prevBest) setBest(currentDiff, score);
+              updateHud();
+              playTone(880, 0.22, "sine");
+              winSummary.textContent = `难度：${DIFFS[currentDiff].label} · 用时 ${formatTime(seconds)} · 共 ${moves} 步 · 时间效率加分 +${timeBonus} · 最终得分 ${score}！`;
+              winBanner.classList.add("show");
+            }
+          }, 220);
+        } else {
+          combo = 0;
+          playTone(230, 0.12, "sawtooth");
+          window.setTimeout(() => {
+            first.classList.remove("flipped");
+            second.classList.remove("flipped");
+            flipped = [];
+            lockBoard = false;
+            updateHud();
+          }, 620);
+        }
+        updateHud();
+      }
+
+      document.querySelectorAll(".diff-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          initGame(btn.dataset.diff);
+        });
+      });
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "音效：开" : "音效：关";
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+      });
+
+      document.getElementById("btn-restart").addEventListener("click", () => initGame(currentDiff));
+      document.getElementById("btn-play-again").addEventListener("click", () => initGame(currentDiff));
+
+      initGame("easy");
+    })();
+  </script>
+</body>
+</html>

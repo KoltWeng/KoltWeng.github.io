@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《大千拼图》作品档案与美术手记：以中华山河风物为主题的国风拼图游戏设计、拼块磁吸手感与图鉴收藏体验。">
+  <meta name="description" content="《大千拼图》深度设计档案与美术手记：中华山河画卷章节构思、移动端磁吸拼块算法、成组拖拽手感与防视觉疲劳配色设计。">
   <link rel="canonical" href="https://koltgames.com/games/daqian-jigsaw.html">
-  <title>大千拼图 · 作品档案与美术手记 | KoltGames</title>
+  <title>大千拼图 · 国风山河画卷与拼图手感设计 | KoltGames</title>
   <link rel="stylesheet" href="/assets/site.css">
   <meta name="google-adsense-account" content="ca-pub-3709819645799174">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
@@ -17,9 +17,10 @@
       <a class="wordmark" href="/">Kolt<span>Games</span></a>
       <ul class="nav-links">
         <li><a href="/#projects" aria-current="page">作品</a></li>
-        <li><a href="/#guides">教程与手记</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="/about.html">关于</a></li>
-        <li><a href="/contact.html">联系</a></li>
         <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
       </ul>
     </nav>
@@ -35,34 +36,67 @@
     </nav>
 
     <header class="article-header">
-      <p class="eyebrow">益智拼图 · 作品档案</p>
+      <p class="eyebrow">国风益智拼图 · 创作档案</p>
       <h1>大千拼图</h1>
-      <p class="article-lead">以山河美景、人文古建与四季风物为画卷，在清脆的拼块契合声中感受慢节奏的国风拼图之美。</p>
+      <p class="article-lead">以山河美景、人文古建与四季风物为画卷，通过细腻的木质磁吸手感与智能托盘交互，在手机屏幕上重现沉浸式拼图乐趣。</p>
     </header>
 
     <img class="hero-showcase" src="/assets/banner-Jigsaw.jpg" alt="大千拼图游戏画面：中国风山河画卷拼图场景">
 
     <article class="prose">
-      <h2>设计初衷：让数字拼图既有“手感”又有“画意”</h2>
-      <p>很多手机拼图应用只是把照片简单切成网格，既缺少真实拼图扣合时的愉悦手感，也容易因为手机屏幕过小导致满屏碎片难以整理。《大千拼图》从国风山河插画出发，重点解决了小屏操作繁琐与视觉杂乱两个痛点。</p>
+      <h2>一、为什么手机拼图常常让人“拼到一半就烦”？</h2>
+      <p>在决定立项《大千拼图》之前，我们体验了二十多款移动端拼图应用，发现玩家弃坑最集中的原因从来不是“不喜欢拼图”，而是移动端交互的两个顽疾：第一，几十块碎片散落在窄小屏幕上互相遮挡，找一块边角像大海捞针；第二，选用的普通摄影图往往包含大片纯蓝天空或纯白雪地，玩家只能靠枯燥的排列组合硬试。</p>
+      <p>因此《大千拼图》从底层交互和画卷构图两头同时发力，目标只有一个：<strong>让每一块拼图都能凭观察和推理自然落位，并带来清脆愉悦的“咔哒”契合感</strong>。</p>
 
-      <h2>核心体验设计</h2>
+      <h2>二、山河四季画卷章节设计</h2>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>画卷主题</th>
+            <th>核心意象与色调</th>
+            <th>构图防枯燥技巧</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>烟雨江南</td>
+            <td>青瓦白墙、乌篷船、垂柳与水墨灰蓝</td>
+            <td>用石桥倒影、灯笼暖光与船桨线条区分上下水域</td>
+          </tr>
+          <tr>
+            <td>千里青绿</td>
+            <td>层峦叠嶂、飞瀑松风、石青与石绿渐变</td>
+            <td>山脊轮廓与云雾留白形成清晰斜向引导线</td>
+          </tr>
+          <tr>
+            <td>秋韵古韵</td>
+            <td>朱红宫墙、金黄银杏、飞檐斗拱</td>
+            <td>几何屋瓦纹理与落叶疏密让高块数关卡依然清晰</td>
+          </tr>
+          <tr>
+            <td>雪落人间</td>
+            <td>皑皑松枝、红灯笼、暖窗与远山暮色</td>
+            <td>避免纯白死区，雪面融入淡蓝冷光与屋檐阴影层次</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>三、拼块磁吸容差与成组移动手感</h2>
       <ul>
-        <li><strong>山河四季主题画卷</strong>：收录江南烟雨、桂林山水、塞外秋林、雪落飞檐等不同色系与构图的国风插画，每一幅完成后都可收入专属风物图鉴。</li>
-        <li><strong>顺滑磁吸与成组移动</strong>：当相邻拼块靠近正确位置时，会触发柔和的磁吸吸附与清脆木质轻响；已拼合的局部区块会自动合为整体，方便整体拖动排版。</li>
-        <li><strong>智能托盘与边缘筛选</strong>：支持一键只看边角块或按色系归纳，让玩家在手机屏幕上也能轻松完成高块数挑战，不再因为找不到最后一块而烦躁。</li>
-        <li><strong>随时暂停、无压沉浸</strong>：没有强制失败倒计时，搭配轻柔古筝与自然环境白噪音，适合睡前或午后放松思绪。</li>
+        <li><strong>自适应磁吸吸附</strong>：手机手指触控存在约 6–10 像素的遮挡误差。我们在拖动判定中引入了“视觉抬起偏移 + 松手速度衰减 + 邻接容差吸附”机制——只要拼块边缘进入正确相对坐标的容差半径内，松手瞬间就会柔和弹入并伴随轻脆木块扣合音。</li>
+        <li><strong>局部成组（Cluster）自动合并</strong>：玩家拼好一小片亭台或船头后，这些相连的拼块会自动绑定为一个整体区块，拖动任意一块即可带动整个区块平滑移动，大幅减少重复搬运。</li>
+        <li><strong>边角筛选与原图轻透视</strong>：托盘区支持一键筛选“只看边框块”，方便延续传统拼图“先搭外框、再填中心”的经典策略；遇到卡壳时可按住查看低透明度原图轮廓，不破坏推理成就感。</li>
       </ul>
 
-      <h2>构图与难度曲线思考</h2>
-      <p>一幅好看的风景画未必是一幅好玩的拼图——如果画面有大片纯色天空，拼起来就会陷入机械试错。因此我们在选图与绘制阶段，刻意在云层、远山、屋瓦与水面处加入了丰富的笔触纹理与色彩过渡，让玩家始终能够凭借观察与推理找到下一块拼图。</p>
+      <h2>四、从构图到音景的沉浸减压体验</h2>
+      <p>《大千拼图》全程不设惩罚倒计时，支持随时暂停并自动保存每一块拼块的当前坐标与组合状态。搭配古筝散音、细雨落瓦与溪水白噪音，玩家可以在睡前十分钟慢慢拼完一幅山水小景，并将其收录进个人风物图鉴。关于关卡节奏控制，可延伸阅读 <a href="/guides/casual-game-difficulty-curve.html">休闲益智游戏的关卡难度曲线设计</a>。</p>
 
       <div class="cta-box">
         <div>
-          <h3>体验更多 KoltGames 作品与免费工具</h3>
-          <p>返回首页探索《魔卡翻翻》微信小游戏与「翁叔表情包转 GIF」在线工具。</p>
+          <h3>体验我们的网页试玩与实用工具</h3>
+          <p>去试玩《魔卡翻翻》网页版，或使用免费的 GIF 帧与微信表情体积检测器。</p>
         </div>
-        <a class="button" href="/">返回首页</a>
+        <a class="button" href="/play/moka-flip-web.html">试玩魔卡翻翻 →</a>
       </div>
     </article>
   </main>
@@ -72,8 +106,10 @@
       <div>© 2026 KoltGames. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
-        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
         <li><a href="/about.html">关于我们</a></li>
         <li><a href="/privacy.html">隐私政策</a></li>
         <li><a href="/terms.html">使用条款</a></li>

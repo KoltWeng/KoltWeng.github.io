@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KoltGames 教程与独立开发专栏目录：涵盖 Telegram/LINE/X 表情包转 GIF、WebAssembly 前端转码、微信表情体积优化与休闲小游戏设计开发实战。">
+  <link rel="canonical" href="https://koltgames.com/guides/index.html">
+  <title>教程与独立开发专栏（全部 12 篇）| KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html" aria-current="page">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap wide">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span>教程与开发手记专栏</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Knowledge Base &amp; Devlogs</p>
+      <h1>教程与独立开发专栏</h1>
+      <p class="article-lead">汇集 KoltGames 在动图编解码、跨平台表情包规范、纯前端 WebAssembly 工程以及轻量休闲小游戏设计中的全部 12 篇原创深度指南。</p>
+    </header>
+
+    <section class="prose">
+      <h2>一、动图编解码与表情包工程实践</h2>
+      <div class="card-grid">
+        <div class="card-box">
+          <h3><a href="/guides/sticker-to-gif-guide.html">Telegram、LINE 与 X (Twitter) 表情包转 GIF 完整指南</a></h3>
+          <p>拆解三大社交平台贴纸链接获取方式、TGS/WEBM/APNG/MP4 底层格式差异与浏览器一键批量导出教程。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/wechat-gif-optimization.html">微信自定义表情 GIF 规范与画质压缩实战</a></h3>
+          <p>解析微信 1MB 体积红线、256 色自适应调色板与半透明锯齿治理方案，附多平台参数速查表。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/tgs-lottie-animation-principles.html">深入理解 Telegram TGS 贴纸：Lottie 矢量结构与高分屏渲染避坑</a></h3>
+          <p>剖析 .tgs gzip+JSON 矢量格式原理，复盘 MacBook/iPhone Retina 高分屏下 Canvas DPR 裁剪 Bug 的根因与修复。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/gif-color-quantization-dithering.html">为什么 GIF 会有噪点或色带？详解色彩量化与抖动算法</a></h3>
+          <p>从 256 色索引限制出发，对比 Median Cut、Bayer 有序抖动与 Floyd-Steinberg 误差扩散在卡通与实拍动图中的取舍。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/browser-wasm-ffmpeg.html">零服务器纯前端转码：用 FFmpeg.wasm 与 Lottie 在浏览器本地生成 GIF</a></h3>
+          <p>分享单线程 WASM 兼容策略、多格式分流管线设计，以及如何在不上传服务器的前提下兼顾速度与隐私。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/browser-memory-zip-streaming.html">浏览器端批量转换与打包多张动图如何防内存溢出？</a></h3>
+          <p>详解 Blob URL 及时回收、串行与小并发池控制、JSZip 零压缩打包技巧，避免手机浏览器处理 40 张贴纸时闪退。</p>
+        </div>
+      </div>
+
+      <h2>二、跨平台动图格式与创作者规范</h2>
+      <div class="card-grid">
+        <div class="card-box">
+          <h3><a href="/guides/apng-vs-gif-vs-webp.html">APNG、WebP、WebM 与 GIF 全面对比：动图格式选型指南</a></h3>
+          <p>从色深、半透明通道、压缩率、浏览器支持度与聊天软件兼容性五个维度，系统对比四大主流动态图像格式。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/discord-slack-sticker-specs.html">Discord、Slack、Telegram 与微信自定义表情制作规范对照表</a></h3>
+          <p>一文整理四大平台上传表情包时的画布像素、文件大小上限、帧率与审核避坑清单，适合画师与社群管理员收藏。</p>
+        </div>
+      </div>
+
+      <h2>三、独立休闲小游戏设计与开发手记</h2>
+      <div class="card-grid">
+        <div class="card-box">
+          <h3><a href="/guides/indie-game-design-notes.html">轻量休闲小游戏设计手记：核心循环与正反馈打磨</a></h3>
+          <p>结合《魔卡翻翻》实战复盘 10 秒零教程上手、150ms 翻牌弹性手感与小屏剪影识别度测试。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/wechat-minigame-performance.html">微信小游戏首包体积与 60fps 渲染优化实战</a></h3>
+          <p>记录小游戏主包 4MB 瘦身、图集合并、对象池复用与移动端音频首播延迟的工程治理经验。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/casual-game-difficulty-curve.html">休闲益智游戏的关卡难度曲线设计：心流区间与挫败保护</a></h3>
+          <p>探讨如何用波浪式难度阶梯、隐性容错与连击奖励，让碎片时间益智游戏既耐玩又不让人焦虑弃坑。</p>
+        </div>
+        <div class="card-box">
+          <h3><a href="/guides/cozy-game-ui-art-direction.html">治愈系独立游戏美术与 UI 配色笔记：早茶烟火与山水风物</a></h3>
+          <p>分享《喵记早茶》与《大千拼图》在暖木色板、国风层次留白与小屏视觉减负上的设计思考。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

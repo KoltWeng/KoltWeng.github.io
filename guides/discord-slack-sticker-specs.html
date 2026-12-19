@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一份给画师、社群管理员与表情包爱好者的实用对照表：完整汇总 Discord、Slack、Telegram 与微信自定义表情的尺寸、体积、帧率与审核避坑清单。">
+  <link rel="canonical" href="https://koltgames.com/guides/discord-slack-sticker-specs.html">
+  <title>Discord、Slack、Telegram 与微信自定义表情制作规范对照表 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html" aria-current="page">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/guides/index.html">教程专栏</a>
+      <span>/</span>
+      <span>四大平台自定义表情规范</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">创作者手册 · 跨平台规范</p>
+      <h1>Discord、Slack、Telegram 与微信自定义表情制作规范对照表</h1>
+      <p class="article-lead">同一套表情包想同时发到微信、Telegram、Discord 和 Slack，却因为每个平台的像素尺寸和体积红线不同而反复返工？这篇速查手册帮你一次对准所有硬性参数。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 12 月 19 日</span>
+        <span>阅读约 6 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、四大主流平台表情规格总览表</h2>
+      <p>不同聊天工具在界面中展示自定义表情的物理区域差异很大——Slack 里的自定义 Emoji 经常只占 <code>22–32px</code> 高度，而 Telegram 贴纸在聊天气泡里则足足有 <code>180px</code> 以上。下面汇总了目前最常用的四类上传硬指标：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>平台与场景</th>
+            <th>推荐像素尺寸</th>
+            <th>支持动态格式</th>
+            <th>单张体积上限</th>
+            <th>关键注意事项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>微信自定义表情</strong>（用户自添加）</td>
+            <td><code>320×320</code> – <code>360×360</code></td>
+            <td>GIF89a</td>
+            <td>建议 ≤ 1 MB（硬上限因客户端版本浮动）</td>
+            <td>超过 1MB 易提示添加失败；深色模式下纯黑描边易融进背景</td>
+          </tr>
+          <tr>
+            <td><strong>微信表情开放平台</strong>（官方上架）</td>
+            <td><code>240×240</code></td>
+            <td>GIF89a</td>
+            <td>≤ 500 KB</td>
+            <td>必须透明底、四周留安全边距、禁止出现半透明白边杂点</td>
+          </tr>
+          <tr>
+            <td><strong>Discord 服务器 Emoji</strong></td>
+            <td><code>128×128</code></td>
+            <td>GIF / PNG / WebP</td>
+            <td>≤ 256 KB</td>
+            <td>动态 Emoji 需 Nitro 发送，256KB 上限非常紧张，建议 ≤ 12fps</td>
+          </tr>
+          <tr>
+            <td><strong>Discord 服务器 Sticker</strong></td>
+            <td><code>320×320</code>（严格）</td>
+            <td>APNG / Lottie / PNG</td>
+            <td>≤ 512 KB</td>
+            <td>不支持直接传 GIF 作为 Sticker，需导出透明 APNG</td>
+          </tr>
+          <tr>
+            <td><strong>Slack 自定义 Emoji</strong></td>
+            <td><code>128×128</code>（正方形）</td>
+            <td>GIF / PNG / JPG</td>
+            <td>≤ 128 KB</td>
+            <td>行内显示极小，线条必须粗实、文字尽量不超过 2 个字</td>
+          </tr>
+          <tr>
+            <td><strong>Telegram 视频贴纸</strong></td>
+            <td>一边严格 <code>512px</code>，另一边 ≤ 512px</td>
+            <td>WebM (VP9) / TGS</td>
+            <td>WebM ≤ 256 KB；TGS ≤ 64 KB</td>
+            <td>时长 ≤ 3 秒、帧率 ≤ 30fps（TGS 60fps）、禁止包含音轨</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>二、深色模式（Dark Mode）适配：最容易忽略的审美细节</h2>
+      <p>如今超过一半的手机和桌面用户长期开启系统深色模式，而不少画师习惯在白色画布上用纯黑细线条勾边，导出透明背景后放到深灰色的微信或 Discord 聊天窗里，黑色轮廓和黑色文字瞬间“隐身”。</p>
+      <p>解决深色模式可读性问题的通用行业做法有两个：</p>
+      <ol>
+        <li><strong>外轮廓加 2–4px 柔和浅色描边</strong>：给表情主体外圈增加一圈米白色或淡灰色描边（类似贴纸模切白边），无论用户用浅色壁纸还是纯黑夜间模式，主体都能清晰“跳”出来。</li>
+        <li><strong>文字自带底色气泡或厚描边</strong>：表情包配文尽量不要裸放细体黑字，使用圆润粗体字搭配反色描边，在 Slack 128px 缩略尺寸下也能一眼看清。</li>
+      </ol>
+
+      <h2>三、如何做到“一套母版，5 分钟适配全平台”？</h2>
+      <p>不要针对每个平台重复画图。推荐建立标准化的导出工作流：</p>
+      <ul>
+        <li><strong>母版统一建在 <code>512 × 512 px</code>、<code>30 fps</code>、透明背景</strong>，确保主体占画布的 80%–88%，四周留出 24–36px 呼吸空间防止动作甩出边界。</li>
+        <li><strong>面向微信与通用分享</strong>：用 360px、15fps、256 色自适应调色板导出 GIF，并用我们的 <a href="/tools/gif-inspector.html">在线 GIF 检测器</a> 抽查单张体积是否稳稳落在 800KB 以下。</li>
+        <li><strong>面向 Discord / Slack 小图标</strong>：缩放到 128×128，把帧数压缩到 8–12 帧并减少颜色数到 64–128 色，轻松卡进 128KB/256KB 限制。</li>
+      </ul>
+
+      <div class="cta-box">
+        <div>
+          <h3>先检查你的表情 GIF 是否达标？</h3>
+          <p>拖入任意本地 GIF，1 秒查看真实尺寸、FPS 与微信 1MB 合规诊断。</p>
+        </div>
+        <a class="button" href="/tools/gif-inspector.html">打开 GIF 帧与体积检测器 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -516,10 +516,11 @@
     <nav class="nav" aria-label="主导航">
       <a class="wordmark" href="/" aria-label="KoltGames 首页">Kolt<span>Games</span></a>
       <ul class="nav-links">
-        <li><a href="#projects">作品</a></li>
-        <li><a href="#guides">教程与手记</a></li>
+        <li><a href="#projects">作品与工具</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="/about.html">关于</a></li>
-        <li><a href="/contact.html">联系</a></li>
         <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
       </ul>
     </nav>
@@ -595,13 +596,27 @@
             <div class="project-qrcode">
               <img src="assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="344" height="344">
               <div class="project-qrcode-text">
-                <strong>微信扫码即玩</strong>
-                <span>打开微信扫一扫，无需下载安装，直接体验。</span>
+                <strong>微信扫码即玩 · 也支持浏览器直玩</strong>
+                <span>打开微信扫一扫体验完整版，或直接点下方打开网页试玩版。</span>
               </div>
             </div>
             <div class="project-actions">
-              <a class="project-link" href="/games/moka-flip.html">查看玩法介绍与高分技巧 →</a>
+              <a class="button" href="/play/moka-flip-web.html">浏览器在线试玩 →</a>
+              <a class="project-link" href="/games/moka-flip.html">玩法介绍与攻略 →</a>
             </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <img class="project-icon" src="assets/KoltGames_TeamLogo.png" alt="GIF 帧信息与微信表情体积检测器图标" width="256" height="256">
+            <span class="project-tag live">Web 工具 · 浏览器本地</span>
+            <h3>GIF 帧信息与微信表情检测器</h3>
+            <p>拖入任意本地 GIF、PNG 或 WebP 表情图片，纯前端二进制解析分辨率、总帧数、平均帧率 FPS、透明通道与微信自定义表情 1MB 体积合规状态，内置示例动图可一键测试。</p>
+          </div>
+          <div class="project-actions">
+            <a class="button" href="/tools/gif-inspector.html">立即在线检测 →</a>
+            <a class="project-link" href="/guides/wechat-gif-optimization.html">微信表情压缩指南 →</a>
           </div>
         </article>
 
@@ -677,6 +692,27 @@
             </div>
             <span class="guide-readmore">阅读全文 →</span>
           </a>
+          <a class="guide-card" href="/guides/tgs-lottie-animation-principles.html">
+            <div>
+              <span class="guide-meta">动图工程 · Lottie / TGS</span>
+              <h3>深入理解 Telegram TGS 贴纸：Lottie 矢量结构与高分屏渲染避坑</h3>
+              <p>剖析 .tgs gzip+JSON 矢量格式与 60fps 规范限制，复盘 Retina 高分屏下 Canvas DPR 裁剪 Bug 的根因与离屏渲染修复。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+
+          <a class="guide-card" href="/guides/wechat-minigame-performance.html">
+            <div>
+              <span class="guide-meta">独立开发 · 微信小游戏</span>
+              <h3>微信小游戏首包体积与 60fps 渲染优化实战：纹理、对象池与音频</h3>
+              <p>从 4MB 主包瘦身、图集合并降低 DrawCall 到对象池消除连击 GC 卡顿，分享《魔卡翻翻》背后的小游戏性能实战经验。</p>
+            </div>
+            <span class="guide-readmore">阅读全文 →</span>
+          </a>
+        </div>
+
+        <div class="project-actions" style="margin-top: 2rem;">
+          <a class="button" href="/guides/index.html">浏览全部 12 篇教程与开发手记 →</a>
         </div>
       </div>
     </section>
@@ -720,8 +756,10 @@
       <div>© 2026 KoltGames. All rights reserved.</div>
       <ul class="footer-links" aria-label="页脚导航">
         <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
-        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
         <li><a href="/about.html">关于我们</a></li>
         <li><a href="/privacy.html">隐私政策</a></li>
         <li><a href="/terms.html">使用条款</a></li>

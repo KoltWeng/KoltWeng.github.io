@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="免费在线 GIF 帧信息拆解与微信自定义表情合规检测工具：纯浏览器本地解析 GIF89a 分辨率、帧数、帧率 FPS、透明通道与 1MB 体积达标状态。">
+  <link rel="canonical" href="https://koltgames.com/tools/gif-inspector.html">
+  <title>在线 GIF 帧信息与微信表情体积检测器 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+  <style>
+    .tool-box {
+      background: linear-gradient(180deg, #f5fbfe 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+    .dropzone {
+      border: 2px dashed rgba(7, 138, 169, 0.42);
+      border-radius: 14px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--sky);
+      background: #ecf9fd;
+    }
+    .dropzone h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+    .dropzone p { margin: 0 0 1rem; color: var(--ink-muted); font-size: 0.92rem; }
+    .drop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .result-panel { display: none; margin-top: 1.5rem; }
+    .result-panel.show { display: block; }
+    .preview-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 1.25rem;
+    }
+    .preview-stage {
+      width: 180px;
+      height: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-image:
+        linear-gradient(45deg, #eef3f7 25%, transparent 25%),
+        linear-gradient(-45deg, #eef3f7 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eef3f7 75%),
+        linear-gradient(-45deg, transparent 75%, #eef3f7 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .preview-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+    }
+    .metric-card span { display: block; font-size: 0.75rem; color: var(--ink-muted); font-weight: 700; }
+    .metric-card strong { font-size: 1.08rem; color: var(--ink); }
+    .verdict {
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+    }
+    .verdict.pass { background: #eafaf1; border-color: #9be5bc; color: #0e5c37; }
+    .verdict.warn { background: #fff8e6; border-color: #f7d37c; color: #7a4f00; }
+    .verdict strong { display: block; margin-bottom: 0.25rem; }
+    @media (max-width: 720px) {
+      .preview-row { grid-template-columns: 1fr; }
+      .preview-stage { margin: 0 auto; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html" aria-current="page">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span>在线 GIF 帧信息与微信表情体积检测器</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">Browser-Local Utility · 隐私零上传</p>
+      <h1>在线 GIF 帧信息与微信表情体积检测器</h1>
+      <p class="article-lead">拖入任意本地 GIF、PNG 或 WebP 表情图片，纯浏览器端解析二进制帧头、总帧数、平均帧率（FPS）、透明通道与微信自定义表情 1MB 兼容性。</p>
+    </header>
+
+    <section class="tool-box" aria-label="GIF 检测工具">
+      <div class="dropzone" id="dropzone">
+        <h2>拖拽 GIF / 动图到这里，或点击选择文件</h2>
+        <p>所有二进制解析均在你的浏览器内存中即时完成，图片不会上传到任何服务器。</p>
+        <div class="drop-actions">
+          <button type="button" class="button" id="btn-pick">选择本地图片</button>
+          <button type="button" class="button secondary" id="btn-sample">加载内置示例 GIF 测试</button>
+        </div>
+        <input type="file" id="file-input" accept=".gif,.png,.webp,image/gif,image/png,image/webp" hidden>
+      </div>
+
+      <div class="result-panel" id="result-panel">
+        <div class="verdict pass" id="verdict-box"></div>
+        <div class="preview-row">
+          <div class="preview-stage">
+            <img id="preview-img" alt="已加载的动图预览">
+          </div>
+          <div class="metrics-grid" id="metrics-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <h2>这个检测器能帮你排查哪些表情包问题？</h2>
+      <p>制作或导出自定义表情时，最常遇到的问题是“电脑上看很正常，但发到微信、Discord 或 Slack 却提示体积超限、动图不动或边缘发白”。本工具直接读取 GIF87a / GIF89a 的二进制结构，无需安装 FFmpeg 或专业软件，1 秒内就能帮你定位症结：</p>
+      <ul>
+        <li><strong>精确统计真实帧数与每帧延迟</strong>：逐块扫描 GIF 内部的 <code>0x21 0xF9</code>（Graphic Control Extension）扩展块，还原每一帧的真实展示毫秒数，计算总循环时长与平均 FPS。</li>
+        <li><strong>识别透明通道标志</strong>：检查透明色索引标志位（Transparent Color Flag），快速判断该表情是否保留了透明背景，或是否被错误合成了纯色底。</li>
+        <li><strong>微信 / 聊天平台红线预警</strong>：自动对照微信自定义表情的推荐上限（体积 <code>≤ 1 MB</code>、边长 <code>≤ 512 px</code>、推荐 <code>12–15 fps</code>），给出可落地的优化建议。</li>
+      </ul>
+
+      <h2>GIF89a 二进制文件结构速览</h2>
+      <p>理解 GIF 为什么容易体积膨胀，先要看懂它在磁盘上是如何组织的：</p>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>区块名称</th>
+            <th>特征字节 / 位置</th>
+            <th>保存的关键信息</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>文件头（Header）</td>
+            <td>偏移 0–5：<code>GIF87a</code> 或 <code>GIF89a</code></td>
+            <td>标识 GIF 规范版本，只有 <code>GIF89a</code> 支持动画延迟与透明通道</td>
+          </tr>
+          <tr>
+            <td>逻辑屏幕描述符</td>
+            <td>偏移 6–12（共 7 字节）</td>
+            <td>画布像素宽高（小端 16 位整数）与全局调色板大小（最多 256 色）</td>
+          </tr>
+          <tr>
+            <td>图形控制扩展块（GCE）</td>
+            <td><code>0x21 0xF9 0x04</code></td>
+            <td>每帧的延迟时间（单位 10ms）、透明索引开关与 Disposal 清底模式</td>
+          </tr>
+          <tr>
+            <td>图像数据块（Image Descriptor）</td>
+            <td><code>0x2C</code> 开头</td>
+            <td>单帧绘制区域坐标与经 LZW 压缩后的调色板像素索引流</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>如何把超标动图快速压到微信可用？</h2>
+      <p>如果检测结果显示你的动图体积大于 <code>1 MB</code> 或帧率高达 <code>30 fps</code>，可以通过三个步骤立竿见影地瘦身：首先将分辨率缩放到 <code>320–360 px</code>，像素总量立刻下降 50% 以上；其次把帧率收敛到 <code>12–15 fps</code>；最后使用两步自适应调色板（<code>palettegen + paletteuse</code>）避免色彩发灰。详细参数可以参考我们的 <a href="/guides/wechat-gif-optimization.html">微信表情包 GIF 规范与画质压缩实战</a>。</p>
+
+      <div class="cta-box">
+        <div>
+          <h3>需要直接导出 Telegram / LINE / X 表情包为微信版 GIF？</h3>
+          <p>打开「翁叔表情包转 GIF」，选择「微信优化」预设即可自动完成缩放、降帧与透明通道保留。</p>
+        </div>
+        <a class="button" href="https://stickers.koltgames.com/">前往表情包转 GIF 工具 ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+      const resultPanel = document.getElementById("result-panel");
+      const previewImg = document.getElementById("preview-img");
+      const metricsGrid = document.getElementById("metrics-grid");
+      const verdictBox = document.getElementById("verdict-box");
+      let activeObjUrl = null;
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function parseGifBinary(buf) {
+        const bytes = new Uint8Array(buf);
+        if (bytes.length < 13) return null;
+        const sig = String.fromCharCode(...bytes.slice(0, 6));
+        if (sig !== "GIF87a" && sig !== "GIF89a") return null;
+
+        const width = bytes[6] | (bytes[7] << 8);
+        const height = bytes[8] | (bytes[9] << 8);
+        const packed = bytes[10];
+        const hasGct = (packed & 0x80) !== 0;
+        const gctColors = hasGct ? 1 << ((packed & 0x07) + 1) : 0;
+
+        let pos = 13 + (hasGct ? gctColors * 3 : 0);
+        let frames = 0;
+        let totalDelayMs = 0;
+        let hasTransparency = false;
+        let pendingDelayMs = 100;
+
+        const skipSubBlocks = () => {
+          while (pos < bytes.length) {
+            const len = bytes[pos++];
+            if (len === 0) break;
+            pos += len;
+          }
+        };
+
+        while (pos < bytes.length) {
+          const block = bytes[pos++];
+          if (block === 0x3b) break;
+          if (block === 0x21) {
+            const label = bytes[pos++];
+            if (label === 0xf9 && pos + 5 <= bytes.length) {
+              const blockSize = bytes[pos++];
+              const gcePacked = bytes[pos];
+              if ((gcePacked & 0x01) !== 0) hasTransparency = true;
+              const delayCs = bytes[pos + 1] | (bytes[pos + 2] << 8);
+              pendingDelayMs = delayCs > 0 ? delayCs * 10 : 100;
+              pos += blockSize;
+              if (bytes[pos] === 0) pos++;
+            } else {
+              skipSubBlocks();
+            }
+          } else if (block === 0x2c) {
+            if (pos + 9 > bytes.length) break;
+            const imgPacked = bytes[pos + 8];
+            pos += 9;
+            if ((imgPacked & 0x80) !== 0) {
+              const lctSize = 1 << ((imgPacked & 0x07) + 1);
+              pos += lctSize * 3;
+            }
+            pos += 1; // LZW min code size
+            skipSubBlocks();
+            frames += 1;
+            totalDelayMs += pendingDelayMs;
+            pendingDelayMs = 100;
+          } else {
+            break;
+          }
+        }
+
+        const avgFps = totalDelayMs > 0 ? (frames / (totalDelayMs / 1000)) : 0;
+        return { sig, width, height, gctColors, frames: Math.max(1, frames), totalDelayMs, avgFps, hasTransparency };
+      }
+
+      async function inspectBlob(blob, name) {
+        if (activeObjUrl) URL.revokeObjectURL(activeObjUrl);
+        activeObjUrl = URL.createObjectURL(blob);
+        previewImg.src = activeObjUrl;
+
+        const buf = await blob.arrayBuffer();
+        const gifInfo = parseGifBinary(buf);
+
+        let width = gifInfo?.width || 0;
+        let height = gifInfo?.height || 0;
+        if (!width || !height) {
+          await new Promise((resolve) => {
+            previewImg.onload = () => {
+              width = previewImg.naturalWidth;
+              height = previewImg.naturalHeight;
+              resolve();
+            };
+            previewImg.onerror = resolve;
+          });
+        }
+
+        const warnings = [];
+        if (blob.size > 1024 * 1024) warnings.push(`文件体积为 ${formatBytes(blob.size)}，超过微信自定义表情建议上限 1 MB，建议缩小尺寸至 360px 并降帧至 15fps。`);
+        if (Math.max(width, height) > 512) warnings.push(`画面边长达到 ${Math.max(width, height)}px，聊天小窗展示无需超过 512px。`);
+        if (gifInfo && gifInfo.avgFps > 24) warnings.push(`平均帧率 ${gifInfo.avgFps.toFixed(1)} fps 偏高，适当降至 12–15 fps 可显著减小体积。`);
+
+        if (warnings.length === 0) {
+          verdictBox.className = "verdict pass";
+          verdictBox.innerHTML = `<strong>✅ 符合微信自定义表情推荐规范（${name}）</strong>体积与分辨率均处于理想范围，可直接保存到手机相册并添加到微信自定义表情。`;
+        } else {
+          verdictBox.className = "verdict warn";
+          verdictBox.innerHTML = `<strong>⚠️ 检测到 ${warnings.length} 项优化建议（${name}）</strong>${warnings.join(" ")}`;
+        }
+
+        const cards = [
+          ["文件大小", formatBytes(blob.size)],
+          ["分辨率", `${width} × ${height} px`],
+          ["格式版本", gifInfo ? gifInfo.sig : (blob.type || "静态/动图")],
+          ["总帧数", gifInfo ? `${gifInfo.frames} 帧` : "非 GIF89a"],
+          ["总时长 / FPS", gifInfo ? `${(gifInfo.totalDelayMs / 1000).toFixed(2)}s · ${gifInfo.avgFps.toFixed(1)} fps` : "—"],
+          ["透明通道 / 色板", gifInfo ? `${gifInfo.hasTransparency ? "支持透明" : "无透明"} · ${gifInfo.gctColors || "局部"}色` : "—"]
+        ];
+        metricsGrid.innerHTML = cards
+          .map(([k, v]) => `<div class="metric-card"><span>${k}</span><strong>${v}</strong></div>`)
+          .join("");
+        resultPanel.classList.add("show");
+      }
+
+      // Build a real 2-frame valid GIF89a sample in memory (no external network dependency)
+      function buildSampleGifBlob() {
+        // Minimal valid 2-frame animated GIF89a (64x64 color pulse) via base64
+        const b64 = "R0lGODlhIAAgAPcAAP///xY53//FK/9xWwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJMgADACwAAAAAIAAgAAAI/wABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bt3Djyp1Lt67du3jz6t3Lt6/fv4ADCx5MuLDhw4gTK17MuLHjx5AjS55MubLly5gza97MubPnz6BDix5NurTp06hTq17NurXr17Bjy55Nu7bt27hz697Nu7fv38CDCx9OvLjx48iTK1/OvLnz59CjS59Ovbr169iza9/Ovbv37+DDiwQfT768+fPo06tfz769+/fw48ufT7++/fv48+vfz7+///8ABijggAQWaOCBCCao4IIMNujggxBGKOGEFFZo4YUYZqjhhhx26OGHIIYo4ogklmjiiSimqOKKLLbo4oswxijjjDTWaOONOOao44489ujjj0AGKeSQRBZp5JFIJqnkkkw26eSTUEYp5ZRUVmnllVhmqeWWXHbp5ZdghinmmGSWaeaZaKap5ppstunmm3DGKeecdNZp55145qnnnnz26eefgAYq6KCEFmrooYgmquiijDbq6KOQRirppJRWaumlmGaq6aacdurpp6CGKuqopJZq6qmopqrqqqy26uqrsMYq66y01mrrrSYGBAAh+QQJMgADACwAAAAAIAAgAAAI/wABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bt3Djyp1Lt67du3jz6t3Lt6/fv4ADCx5MuLDhw4gTK17MuLHjx5AjS55MubLly5gza97MubPnz6BDix5NurTp06hTq17NurXr17Bjy55Nu7bt27hz697Nu7fv38CDCx9OvLjx48iTK1/OvLnz59CjS59Ovbr169iza9/Ovbv37+DDiwQfT768+fPo06tfz769+/fw48ufT7++/fv48+vfz7+///8ABijggAQWaOCBCCao4IIMNujggxBGKOGEFFZo4YUYZqjhhhx26OGHIIYo4ogklmjiiSimqOKKLLbo4oswxijjjDTWaOONOOao44489ujjj0AGKeSQRBZp5JFIJqnkkkw26eSTUEYp5ZRUVmnllVhmqeWWXHbp5ZdghinmmGSWaeaZaKap5ppstunmm3DGKeecdNZp55145qnnnnz26eefgAYq6KCEFmrooYgmquiijDbq6KOQRirppJRWaumlmGaq6aacdurpp6CGKuqopJZq6qmopqrqqqy26uqrsMYq66y01mrrrSYGBAA7";
+        const raw = atob(b64);
+        const arr = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+        return new Blob([arr], { type: "image/gif" });
+      }
+
+      document.getElementById("btn-pick").addEventListener("click", (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        const f = e.dataTransfer?.files?.[0];
+        if (f) void inspectBlob(f, f.name);
+      });
+      fileInput.addEventListener("change", () => {
+        const f = fileInput.files?.[0];
+        if (f) void inspectBlob(f, f.name);
+      });
+      document.getElementById("btn-sample").addEventListener("click", (e) => {
+        e.stopPropagation();
+        void inspectBlob(buildSampleGifBlob(), "sample_demo.gif");
+      });
+    })();
+  </script>
+</body>
+</html>

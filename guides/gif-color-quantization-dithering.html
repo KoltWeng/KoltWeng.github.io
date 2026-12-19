@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入浅出讲解 GIF 256 色限制背后的色彩量化（Median Cut / NeuQuant）与抖动算法（Bayer、Floyd-Steinberg），帮你消除色带、雪花噪点与体积膨胀。">
+  <link rel="canonical" href="https://koltgames.com/guides/gif-color-quantization-dithering.html">
+  <title>为什么 GIF 会有噪点或色带？详解色彩量化与抖动算法 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html" aria-current="page">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/guides/index.html">教程专栏</a>
+      <span>/</span>
+      <span>GIF 色彩量化与抖动算法</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">图像处理原理 · GIF 编码</p>
+      <h1>为什么 GIF 会有噪点或色带？详解 256 色调色板量化与抖动算法</h1>
+      <p class="article-lead">把高清视频或手绘 APNG 压成 GIF 时，经常出现两种极端：要么渐变背景变成一圈圈难看的“色带”，要么整个画面布满像老电视一样的“雪花噪点”。其实这取决于你如何搭配量化与抖动算法。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 12 月 19 日</span>
+        <span>阅读约 7 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、1677 万色如何塞进 256 个格子里？</h2>
+      <p>一张普通的 24 位 RGB 视频帧理论上包含 <code>256 × 256 × 256 = 16,777,216</code> 种颜色，而 GIF89a 规范要求每帧只能引用一张最多 <strong>256 个颜色槽位</strong>的索引表（如果需要保留透明背景，实际可用实体色只有 <strong>255 种</strong>）。</p>
+      <p>把数万种真实像素颜色浓缩为 255 种代表色的数学过程，就叫做<strong>色彩量化（Color Quantization）</strong>。如果直接用默认固定调色板（例如早期的 Web Safe 216 色），哪怕画面里只有橘猫和暖米色背景，调色板里却浪费了上百个槽位给用不上的荧光绿和深紫色，最终橘猫的毛发只能用 5 种相近棕色凑合，色带自然非常严重。</p>
+
+      <h2>二、三种经典量化思路对比</h2>
+      <ul>
+        <li><strong>中位切分法（Median Cut）</strong>：把所有像素投影到三维 RGB 色彩立方体中，反复沿着跨度最大的颜色轴从“中位数”一刀切开，直到切出 255 个小盒子，取每个盒子的平均色作为代表色。计算极快，非常适合浏览器端实时 JS/WASM 编码（如 <code>gifenc</code>）。</li>
+        <li><strong>八叉树量化（Octree）</strong>：将 RGB 颜色按二进制高位逐层插入 8 叉树，通过合并出现频率最低的叶子节点将颜色数缩减到 255。对大面积色块还原极准，常用于扁平插画与 UI 录屏。</li>
+        <li><strong>全局统计 vs 逐帧统计（<code>stats_mode=diff</code> / <code>full</code>）</strong>：在 FFmpeg 的 <code>palettegen</code> 中，默认 <code>stats_mode=full</code> 统计整段动画所有像素；如果动画背景静止、只有中间小角色在动，改用 <code>stats_mode=diff</code> 会优先把宝贵的色板槽位分配给<strong>发生变化的动态区域</strong>，大幅提升主角细节清晰度！</li>
+      </ul>
+
+      <h2>三、抖动（Dithering）：消除色带与控制体积的跷跷板</h2>
+      <p>即使挑出了最好的 255 种颜色，遇到夕阳渐变或柔和腮红时仍会有过渡断层。<strong>抖动算法</strong>利用人眼的视觉混合效应，把两种相邻颜色按特定点阵交错排列，远看就像平滑过渡的中间色。但不同抖动算法对 GIF 体积影响天差地别：</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>抖动模式</th>
+            <th>视觉表现</th>
+            <th>对 GIF 体积的影响</th>
+            <th>最适合的素材类型</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>无抖动（none）</strong></td>
+            <td>纯色块极干净，但渐变区域会出现明显阶梯色带</td>
+            <td>体积最小（LZW 连续重复像素极多）</td>
+            <td>扁平矢量贴纸、像素风、纯色简笔画</td>
+          </tr>
+          <tr>
+            <td><strong>Bayer 有序抖动（bayer_scale=3~5）</strong></td>
+            <td>轻微规则网点，动画播放时无闪烁，过渡较自然</td>
+            <td>体积适中（时间一致性好，帧间差异小）</td>
+            <td>绝大多数卡通表情包、游戏录屏、UI 演示（推荐默认）</td>
+          </tr>
+          <tr>
+            <td><strong>Floyd-Steinberg 误差扩散</strong></td>
+            <td>单帧静态画质最接近原图，渐变极其细腻</td>
+            <td>体积膨胀 30%–80%，动态画面易出现“沸腾噪点”</td>
+            <td>实拍电影片段、摄影风景、高光影层次动图</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>四、为什么 Floyd-Steinberg 会让动图变大这么多？</h2>
+      <p>GIF 底层采用 <strong>LZW 无损字典压缩</strong>，它最擅长压缩“连续相同的像素索引”（比如一行 200 个连续白色像素只需极少字节）。而误差扩散抖动会把原本均匀的区域打散成随机交替的 <code>A-B-A-C-B</code> 杂点，并且相邻两帧的噪点位置还会轻微抖动，直接破坏帧内与帧间冗余，导致文件体积暴涨。</p>
+      <p>因此在「翁叔表情包转 GIF」中，我们针对 <code>.webm</code> 和 X 帖子 <code>.mp4</code> 采用了两步 <code>palettegen + paletteuse=dither=bayer:bayer_scale=4</code> 方案，在肉眼观感平滑与文件体积紧凑之间取得了极佳平衡。你也可以用 <a href="/tools/gif-inspector.html">GIF 帧信息检测器</a> 对比不同压缩参数导出后的体积差异。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

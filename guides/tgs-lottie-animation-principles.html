@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入拆解 Telegram 动态贴纸 .tgs（gzip 压缩 Lottie JSON）的底层格式限制、Canvas 离屏渲染管线，以及高分屏 Retina DPR 导致的画面裁剪避坑方案。">
+  <link rel="canonical" href="https://koltgames.com/guides/tgs-lottie-animation-principles.html">
+  <title>深入理解 Telegram TGS 贴纸：Lottie 矢量结构与高分屏渲染避坑 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html" aria-current="page">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/guides/index.html">教程专栏</a>
+      <span>/</span>
+      <span>Telegram TGS 矢量贴纸原理</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">动图工程 · Lottie / TGS</p>
+      <h1>深入理解 Telegram TGS 贴纸：Lottie 矢量结构与高分屏渲染避坑</h1>
+      <p class="article-lead">为什么 Telegram 的动态贴纸能做到 60fps 丝滑流畅、任意放大都不糊，而文件体积却只有 30KB？本文从 .tgs 二进制封装讲起，完整复盘浏览器端转 GIF 时最隐蔽的 Retina DPR 裁剪陷阱。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 12 月 19 日</span>
+        <span>阅读约 7 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、TGS 文件本质上是什么？</h2>
+      <p>很多开发者第一次拿到 Telegram 导出的 <code>.tgs</code> 文件时，会以为它是某种专有视频编码。其实用十六进制编辑器打开任意一个 <code>.tgs</code> 文件，前两个字节永远是 <code>1F 8B</code>——那是标准 <strong>gzip</strong> 压缩头。解压之后，里面就是一份严格受限的 <strong>Lottie JSON</strong> 矢量动画描述文件。</p>
+      <p>与传统像素动图（GIF、APNG、WebM）逐帧记录成千上万个像素点不同，Lottie JSON 记录的是“数学指令”：例如第 0 帧到第 30 帧，一个半径为 120 的黄色圆形沿贝塞尔曲线向右移动 80 像素并做 10% 挤压变形。客户端实时把数学路径光栅化到屏幕上，因此具备极小的文件体积和分辨率无关的清晰度。</p>
+
+      <h2>二、Telegram 对 TGS 贴纸施加了哪些硬性规范？</h2>
+      <p>为了让低端手机也能同时流畅播放满屏动态贴纸，Telegram 在标准 Bodymovin / Lottie 之上制定了非常严格的子集规范：</p>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>规范维度</th>
+            <th>Telegram TGS 硬限制</th>
+            <th>对转换工具的启示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>画布尺寸</td>
+            <td>固定 <code>512 × 512</code> 逻辑像素</td>
+            <td>输出原画质 GIF 时可直接对齐 512px，微信模式按比例缩至 360px</td>
+          </tr>
+          <tr>
+            <td>帧率与时长</td>
+            <td><code>60 fps</code>，最长 <code>3 秒</code>（最多 180 帧）</td>
+            <td>GIF 不适合 60fps（10ms 精度限制），转换时应按步长均匀抽帧至 15–25 fps</td>
+          </tr>
+          <tr>
+            <td>文件体积</td>
+            <td>gzip 压缩后不得超过 <code>64 KB</code></td>
+            <td>浏览器端用 <code>pako.ungzip</code> 解压仅需 1–2 毫秒</td>
+          </tr>
+          <tr>
+            <td>禁用特性</td>
+            <td>禁止外链位图、禁止 JS 表达式、禁止 3D 图层</td>
+            <td>纯矢量路径可在无网络离屏 Canvas 中稳定确定性渲染</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>三、高分屏 Retina 设备上的“左上角裁剪”惨案复盘</h2>
+      <p>在开发「翁叔表情包转 GIF」网页版时，我们遇到过一个极其隐蔽的跨设备 Bug：在普通 1x 显示器或桌面 Python 脚本中导出的 Telegram GIF 画面完整无缺，但换到 MacBook Retina（<code>devicePixelRatio = 2</code>）或 iPhone（<code>devicePixelRatio = 3</code>）浏览器导出时，生成的 GIF 却被裁掉了 75% 以上，画面里只剩下角色左上角一只耳朵！</p>
+      <p>深入追踪 <code>lottie-web</code> 的 <code>CanvasRendererBase.prototype.updateContainerSize</code> 源码后，真相水落石出：</p>
+      <ol>
+        <li>如果调用 <code>lottie.loadAnimation</code> 时传入了 DOM <code>container</code>，渲染器内部会自动读取 <code>window.devicePixelRatio</code>（在 MacBook 上为 2，在 iPhone 上为 3），并将内部画布尺寸乘以 DPR（变成 <code>1024×1024</code> 或 <code>1536×1536</code>），同时在 2D Context 上应用 2 倍或 3 倍的 <code>transformCanvas</code> 矩阵缩放。</li>
+        <li>如果业务代码在 <code>loadAnimation</code> 之后为了控制输出分辨率，直接改写了 <code>canvas.width = 512; canvas.height = 512</code>，却没有重新同步 <code>transformCanvas</code>，渲染器就会继续按 <code>1024×1024</code> 的坐标去画，结果超出 <code>512×512</code> 边界的右下四分之三画面全部被无情裁切！</li>
+      </ol>
+
+      <div class="callout">
+        <strong>根治方案：彻底脱离 DOM 容器，显式传入离屏 Canvas 与 dpr: 1</strong>
+        <p>不再向 <code>lottie.loadAnimation</code> 传递 <code>container</code>，而是由代码主动创建固定 <code>width = size, height = size</code> 的离屏 <code>&lt;canvas&gt;</code>，通过 <code>rendererSettings: { context: ctx, clearCanvas: true, dpr: 1, preserveAspectRatio: "xMidYMid meet" }</code> 锁定 1:1 渲染比例；在 <code>DOMLoaded</code> 回调触发后显式调用 <code>anim.resize(size, size)</code>，且每一帧执行 <code>goToAndStop(frame, true)</code> 之前先调用 <code>ctx.clearRect(0, 0, size, size)</code>，即可在 1x、2x、3x 任意屏幕上输出像素级居中完整的透明动图。</p>
+      </div>
+
+      <h2>四、抽帧采样与 GIF 延迟对齐技巧</h2>
+      <p>由于 TGS 原始帧率高达 60fps，如果把 180 帧全部塞进 GIF，不仅文件体积会轻松突破 3MB，而且 GIF 规范的帧延迟最小单位是 <strong>10 毫秒（1/100 秒）</strong>，60fps 对应的 16.67ms 无法被 10ms 整除，强行四舍五入会造成严重的播速漂移（整体变慢或变快）。</p>
+      <p>最佳实践是将目标帧率选在能被 100 整除或近似整除的档位：例如 <strong>20 fps（每帧 50ms）</strong> 或 <strong>15 fps（每帧 60–70ms 交替补偿）</strong>，并在采样 Lottie 帧号时使用浮点累加 <code>frame = (i / targetFps) * sourceFps</code>，保证导出的 GIF 总循环时长与 Telegram 原版贴纸分毫不差。</p>
+
+      <div class="cta-box">
+        <div>
+          <h3>想实测修复后的 Telegram TGS 无裁剪导出效果？</h3>
+          <p>打开「翁叔表情包转 GIF」粘贴任意 t.me/addstickers 链接，100% 浏览器本地渲染。</p>
+        </div>
+        <a class="button" href="https://stickers.koltgames.com/">前往在线转换工具 ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

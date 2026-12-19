@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KoltGames 独立游戏美术与 UI 配色笔记：如何用 60-30-10 法则、明度层级与高辨识度剪影，打造《喵记早茶》与《大千拼图》耐看又不累眼的治愈画风。">
+  <link rel="canonical" href="https://koltgames.com/guides/cozy-game-ui-art-direction.html">
+  <title>治愈系独立游戏美术与 UI 配色笔记：早茶烟火与山水风物 | KoltGames</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="google-adsense-account" content="ca-pub-3709819645799174">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="wordmark" href="/">Kolt<span>Games</span></a>
+      <ul class="nav-links">
+        <li><a href="/#projects">作品</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html" aria-current="page">教程专栏</a></li>
+        <li><a href="/about.html">关于</a></li>
+        <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/guides/index.html">教程专栏</a>
+      <span>/</span>
+      <span>治愈系游戏美术与 UI 配色笔记</span>
+    </nav>
+
+    <header class="article-header">
+      <p class="eyebrow">美术与界面 · 视觉设计</p>
+      <h1>治愈系独立游戏美术与 UI 配色笔记：从早茶烟火与山水风物提取色板</h1>
+      <p class="article-lead">小团队没有几十人的原画部门，如何在有限美术预算下做出一眼让人记住、玩半小时也不累眼的治愈系画风？这篇笔记分享我们在《喵记早茶》与《大千拼图》中总结的三条配色与 UI 铁律。</p>
+      <div class="article-meta">
+        <span>作者：KoltGames 团队</span>
+        <span>更新日期：2026 年 12 月 19 日</span>
+        <span>阅读约 6 分钟</span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、为什么“高饱和全屏拉满”会迅速引发视觉疲劳？</h2>
+      <p>很多初创休闲游戏为了在商店截图里显得“热闹”，会把地板、墙壁、角色、按钮、弹窗全都涂上高饱和度的糖果色。结果前 30 秒看着鲜艳，玩上 5 分钟眼睛就开始发酸，而且玩家根本分不清哪些元素可以点击、哪些只是装饰背景。</p>
+      <p>在设计 <a href="/games/meow-morning-tea.html">《喵记早茶》</a> 与 <a href="/games/daqian-jigsaw.html">《大千拼图》</a> 时，我们严格执行<strong>“背景退一步、交互进一步”</strong>的明度与饱和度分层：</p>
+      <ul>
+        <li><strong>60% 低饱和底色（环境与画布）</strong>：使用带一点温度的宣纸白、米杏色或浅原木色（饱和度控制在 8%–22%），让画面像晒过太阳的插画绘本一样柔和透气。</li>
+        <li><strong>30% 中饱和主题色（建筑与道具）</strong>：如岭南骑楼的竹青绿、青瓦灰蓝、茶汤琥珀棕，用来交代世界观与文化气质。</li>
+        <li><strong>10% 高饱和点睛色（可交互焦点与奖励）</strong>：把最诱人的蛋挞金黄、红灯笼朱砂、连击星光留给按钮、主厨猫咪和得分反馈，玩家的视线不需要文字引导就会自然落到重点上。</li>
+      </ul>
+
+      <h2>二、两大作品主题色板参考</h2>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>作品</th>
+            <th>环境底色（60%）</th>
+            <th>氛围主题色（30%）</th>
+            <th>核心焦点色（10%）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>《喵记早茶》</td>
+            <td>暖米白 <code>#FAF5EC</code> / 浅竹木 <code>#EFE2CC</code></td>
+            <td>青瓷绿 <code>#6EA89E</code> / 普洱棕 <code>#8B5E3C</code></td>
+            <td>流沙金 <code>#F4B427</code> / 橘猫橙 <code>#F27D42</code></td>
+          </tr>
+          <tr>
+            <td>《大千拼图》</td>
+            <td>宣纸素 <code>#F7F6F0</code> / 云雾灰 <code>#E6ECEF</code></td>
+            <td>石青 <code>#2E6B8A</code> / 远山黛 <code>#465C6E</code></td>
+            <td>宫墙朱 <code>#C84B3B</code> / 银杏黄 <code>#E6B422</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>三、UI 减负：能用图形和动效说清，就别堆文字</h2>
+      <p>移动端屏幕寸土寸金，尤其是竖屏休闲游戏，上方状态栏和下方操作区一旦挤满描边粗重的弹窗按钮，原本辛苦画好的游戏场景就会被挡掉一半。我们的界面自查清单只有三条：</p>
+      <ol>
+        <li><strong>常驻 HUD 不超过 3 组数字</strong>：只保留当前最关心的分数、进度与设置开关，其余次要信息全部收进二级面板。</li>
+        <li><strong>做一次灰度（黑白）对比度检查</strong>：把整个游戏截图转成黑白灰度图，如果主操作按钮和背景在灰度下融成一片，说明明度差不够，必须拉大对比度，而不要单纯靠换色相解决。</li>
+        <li><strong>圆角与描边风格全站统一</strong>：无论是我们自己的游戏卡片还是 <a href="https://stickers.koltgames.com/">翁叔表情包转 GIF</a> 的银白玻璃拟态工具界面，保持统一的圆角层级与留白呼吸感，是小团队做出“专业完成度”最低成本的秘诀。</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 KoltGames. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
+        <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
+        <li><a href="/about.html">关于我们</a></li>
+        <li><a href="/privacy.html">隐私政策</a></li>
+        <li><a href="/terms.html">使用条款</a></li>
+        <li><a href="/contact.html">联系我们</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

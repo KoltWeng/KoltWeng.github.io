@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《喵记早茶》作品档案与开发手记：猫咪厨师、广式早茶点心、温暖市井故事与休闲经营玩法设计思路。">
+  <meta name="description" content="《喵记早茶》深度设计档案与开发手记：广式早茶点心研发体系、猫咪茶楼经营循环、街坊故事线与暖色治愈美术配色复盘。">
   <link rel="canonical" href="https://koltgames.com/games/meow-morning-tea.html">
-  <title>喵记早茶 · 作品档案与设计手记 | KoltGames</title>
+  <title>喵记早茶 · 世界观、点心体系与开发手记 | KoltGames</title>
   <link rel="stylesheet" href="/assets/site.css">
   <meta name="google-adsense-account" content="ca-pub-3709819645799174">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
@@ -17,9 +17,10 @@
       <a class="wordmark" href="/">Kolt<span>Games</span></a>
       <ul class="nav-links">
         <li><a href="/#projects" aria-current="page">作品</a></li>
-        <li><a href="/#guides">教程与手记</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="/about.html">关于</a></li>
-        <li><a href="/contact.html">联系</a></li>
         <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
       </ul>
     </nav>
@@ -35,34 +36,73 @@
     </nav>
 
     <header class="article-header">
-      <p class="eyebrow">休闲游戏 · 作品档案</p>
+      <p class="eyebrow">休闲模拟经营 · 创作档案</p>
       <h1>喵记早茶</h1>
-      <p class="article-lead">一间开在骑楼老街转角的猫咪茶楼：一壶热茶、两笼蒸点，用轻松舒缓的经营节奏记录每一段温暖日常。</p>
+      <p class="article-lead">一间开在岭南骑楼老街转角的猫咪茶楼：一壶热茶、两笼蒸点，用舒缓治愈的经营节奏与市井温情故事，还原“叹早茶”的松弛时光。</p>
     </header>
 
     <img class="hero-showcase" src="/assets/banner-meow-morning-tea.jpg" alt="喵记早茶场景画面：猫咪大厨与广式早茶蒸笼点心">
 
     <article class="prose">
-      <h2>创作灵感：把“一盅两件”的松弛感搬进游戏</h2>
-      <p>清晨茶楼里热气腾腾的竹蒸笼、此起彼伏的邻里寒暄，以及懒洋洋趴在窗台晒太阳的橘猫，是《喵记早茶》最初的灵感画面。我们希望打造一款不靠高压手速逼迫玩家、而是让人打开就能放松呼吸的温暖休闲作品。</p>
+      <h2>一、创作灵感：反焦虑的“一盅两件”慢节奏经营</h2>
+      <p>市面上许多餐厅经营游戏把“手速极限”作为核心刺激——客人头顶的红条不断缩短，玩家像打地鼠一样疯狂点单，玩完两局反而比上班还累。在构思《喵记早茶》时，我们反其道而行之：广式早茶的灵魂从来不是“催促”，而是清晨阳光照进满洲窗、竹蒸笼冒着白烟、邻里慢悠悠喝茶聊天的松弛感。</p>
+      <p>因此，我们将《喵记早茶》的核心体验定位为<strong>“轻策略摆盘 + 温暖收集 + 街坊短剧”</strong>。哪怕玩家中途放下手机去倒杯水，猫咪厨师也会稳妥照看茶桌，绝不制造令人焦虑的惩罚倒计时。</p>
 
-      <h2>玩法结构与体验亮点</h2>
+      <h2>二、广式茶点研发与品类体系</h2>
+      <p>为了让点心既具有真实饮食文化细节，又具备清晰的游戏区分度，我们将茶楼食谱拆分为四大经典品类：</p>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>茶点分类</th>
+            <th>代表菜品</th>
+            <th>视觉与风味特征</th>
+            <th>经营定位</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>蒸笼招牌</td>
+            <td>水晶虾饺、干蒸烧卖、酱香凤爪、流沙包</td>
+            <td>温润竹笼 + 半透明晶莹质感 + 缕缕热气</td>
+            <td>早市核心客单，决定茶楼日常口碑</td>
+          </tr>
+          <tr>
+            <td>酥点烘焙</td>
+            <td>酥皮蛋挞、叉烧酥、菠萝油</td>
+            <td>金黄焦糖色泽与层叠酥皮纹理</td>
+            <td>高单价惊喜点单，提升连带消费</td>
+          </tr>
+          <tr>
+            <td>粥粉肠粉</td>
+            <td>滑蛋牛肉肠、艇仔粥、皮蛋瘦肉粥</td>
+            <td>青花瓷碗与鲜亮葱花点缀</td>
+            <td>满足长停留熟客，触发街坊对话事件</td>
+          </tr>
+          <tr>
+            <td>功夫茗茶</td>
+            <td>陈年普洱、凤凰单丛、菊花枸杞茶</td>
+            <td>紫砂壶、白瓷盖碗与琥珀茶汤</td>
+            <td>全场氛围加成，延长顾客愉悦度</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>三、猫咪店员与老街食客生态</h2>
       <ul>
-        <li><strong>点心研发与蒸笼排布</strong>：围绕晶莹虾饺、蜜汁叉烧包、蛋挞、流沙包、肠粉等经典广式茶点设计食材组合与火候节奏，呈现极具食欲的暖色调手绘美术。</li>
-        <li><strong>个性猫咪店员</strong>：每只猫咪都有独特脾气与拿手绝活——有的擅长迎客泡茶，有的专精点心摆盘，偶尔还会在忙碌间隙打个小盹。</li>
-        <li><strong>街坊食客故事线</strong>：随着茶楼口碑提升，爱喝普洱的老街坊、赶早班的上班族、背着画板的游客都会陆续光顾，解锁轻松幽默的日常片段与隐藏食谱。</li>
-        <li><strong>老广骑楼装扮</strong>：满洲窗、木质卡座、手写水牌与绿植花架均可自由搭配，让每位玩家都能布置出专属烟火气茶楼。</li>
+        <li><strong>各怀绝技的猫咪伙伴</strong>：主厨橘猫擅长掌控蒸笼火候；三花猫记性极佳，能自动记住熟客偏爱的茶底；布偶猫则负责迎宾与装扮茶楼，偶尔在午后阳光里蜷成毛球打盹，点击互动会触发可爱的撒娇动画。</li>
+        <li><strong>真实有烟火气的街坊故事</strong>：茶楼口碑提升后，每天固定七点带鸟笼来的阿伯、赶地铁前必买两个叉烧包的年轻插画师、专门来写生的旅行者都会成为常客。通过赠送他们喜爱的限定茶点，可以逐步拼凑出老街的温情小故事。</li>
+        <li><strong>岭南骑楼自由装扮</strong>：满洲窗花、木雕屏风、复古吊扇、手写点心水牌和绿植花架均支持自由混搭，让每一间茶楼都带有玩家的个人审美品味。</li>
       </ul>
 
-      <h2>美术与交互打磨心得</h2>
-      <p>在角色与菜品设计中，我们特别注重<strong>“温度感”和“辨识度”</strong>：放弃高饱和霓虹配色，采用米白、暖木、竹青与点心金黄为主色调，并通过细腻的蒸汽动画和轻柔的瓷器碰撞声营造沉浸氛围。关于我们在轻量游戏视听反馈上的更多实践，也可以阅读 <a href="/guides/indie-game-design-notes.html">轻量休闲小游戏设计手记</a>。</p>
+      <h2>四、暖色调手绘美术与小屏减负实践</h2>
+      <p>为了在手机小屏幕上同时呈现多位食客、蒸笼与茶点而不显凌乱，我们总结了一套克制的配色策略：背景墙面与桌面采用低饱和暖米白与浅原木色，把高饱和、高光泽的“视觉焦点”全部留给虾饺、蛋挞和猫咪的圆眼睛。关于这套美术方法的详细拆解，欢迎阅读 <a href="/guides/cozy-game-ui-art-direction.html">治愈系独立游戏美术与 UI 配色笔记</a>。</p>
 
       <div class="cta-box">
         <div>
-          <h3>对《喵记早茶》的玩法或点心题材有建议？</h3>
-          <p>欢迎写信和我们聊聊你最希望在游戏里看到的早茶点心或猫咪角色。</p>
+          <h3>喜欢温暖休闲游戏与独立开发手记？</h3>
+          <p>欢迎浏览我们的全部原创设计专栏，或直接在线试玩《魔卡翻翻》网页版。</p>
         </div>
-        <a class="button" href="/contact.html">联系团队</a>
+        <a class="button" href="/guides/index.html">浏览全部专栏文章 →</a>
       </div>
     </article>
   </main>
@@ -72,8 +112,10 @@
       <div>© 2026 KoltGames. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
-        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
         <li><a href="/about.html">关于我们</a></li>
         <li><a href="/privacy.html">隐私政策</a></li>
         <li><a href="/terms.html">使用条款</a></li>

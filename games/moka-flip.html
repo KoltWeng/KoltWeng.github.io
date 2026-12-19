@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《魔卡翻翻》微信小游戏官方介绍：玩法规则、连击得分技巧、关卡特色与微信扫码即玩入口。">
+  <meta name="description" content="《魔卡翻翻》官方介绍与高分攻略：包含网页在线试玩版入口、连击倍率机制表、关卡节奏设计与微信小游戏扫码体验。">
   <link rel="canonical" href="https://koltgames.com/games/moka-flip.html">
-  <title>魔卡翻翻 · 玩法介绍与攻略 | KoltGames</title>
+  <title>魔卡翻翻 · 玩法介绍、机制拆解与网页试玩 | KoltGames</title>
   <link rel="stylesheet" href="/assets/site.css">
   <meta name="google-adsense-account" content="ca-pub-3709819645799174">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
@@ -17,9 +17,10 @@
       <a class="wordmark" href="/">Kolt<span>Games</span></a>
       <ul class="nav-links">
         <li><a href="/#projects" aria-current="page">作品</a></li>
-        <li><a href="/#guides">教程与手记</a></li>
+        <li><a href="/play/moka-flip-web.html">在线试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="/about.html">关于</a></li>
-        <li><a href="/contact.html">联系</a></li>
         <li><a class="nav-pill" href="https://stickers.koltgames.com/">表情包转 GIF ↗</a></li>
       </ul>
     </nav>
@@ -35,38 +36,84 @@
     </nav>
 
     <header class="article-header">
-      <p class="eyebrow">微信小游戏 · 已上线</p>
+      <p class="eyebrow">微信小游戏 · 同步提供网页试玩版</p>
       <h1>魔卡翻翻</h1>
-      <p class="article-lead">围绕记忆、观察与连击节奏打造的魔法主题轻量卡牌游戏。单局只需两分钟，随时打开微信即可畅玩。</p>
+      <p class="article-lead">围绕记忆、观察与连击节奏打造的魔法主题轻量卡牌游戏。单局只需 1–3 分钟，既可在浏览器即刻试玩，也可在微信扫码体验完整关卡。</p>
     </header>
 
     <img class="hero-showcase" src="/assets/banner-moka-flip.jpg" alt="魔卡翻翻游戏宣传图：魔法猫咪与森林瀑布卡牌世界">
 
-    <article class="prose">
-      <h2>玩法概览</h2>
-      <p>《魔卡翻翻》以经典的卡牌配对为出发点，融入了魔法猫咪陪伴、连击倍率与递进牌阵变化。玩家需要在限定节奏下迅速识别图案位置，通过连续精准消除触发连击加成，清空当前牌桌并向更高关卡发起挑战。</p>
+    <div class="cta-box" style="margin-top:0;margin-bottom:2rem;">
+      <div>
+        <h3>无需安装，现在就能在浏览器里直接玩！</h3>
+        <p>我们上线了《魔卡翻翻》HTML5 网页试玩版，支持三档难度与连击计分。</p>
+      </div>
+      <a class="button" href="/play/moka-flip-web.html">打开网页在线试玩 →</a>
+    </div>
 
-      <h2>核心特色</h2>
+    <article class="prose">
+      <h2>一、玩法概览与核心乐趣</h2>
+      <p>《魔卡翻翻》以经典的记忆配对为起点，但我们在实际原型测试中发现：如果只是按部就班把牌全部翻完，前几局很新鲜，十几局之后就会缺乏追求高分的动力。因此我们围绕<strong>“连击倍率 + 魔法主题视听反馈 + 渐进牌阵”</strong>重构了整套局内循环。</p>
+      <p>在森林瀑布旁的魔法牌桌上，每一张牌面都绘有辨识度极高的魔法元素（魔法猫咪、星露药水、水晶球、占星礼帽、四叶草等）。玩家不仅要记住卡牌位置，还要通过规划翻牌顺序把连续配对串联起来——当连击从 ×2、×3 一路攀升到 ×6 时，清脆递增的音阶与星光粒子会带来非常解压的心流体验。</p>
+
+      <h2>二、关卡难度与连击计分结构</h2>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>牌阵阶段</th>
+            <th>卡牌数量</th>
+            <th>建议单局耗时</th>
+            <th>核心考验能力</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>入门热身（4×3）</td>
+            <td>12 张（6 对）</td>
+            <td>25–45 秒</td>
+            <td>快速建立翻牌直觉与首次 3 连击体验</td>
+          </tr>
+          <tr>
+            <td>标准挑战（4×4）</td>
+            <td>16 张（8 对）</td>
+            <td>45–80 秒</td>
+            <td>2×2 分区记忆与延迟收割保连击</td>
+          </tr>
+          <tr>
+            <td>大师牌桌（5×4 及进阶关）</td>
+            <td>20 张以上（10 对+）</td>
+            <td>70–130 秒</td>
+            <td>高频短时记忆刷新、抗干扰与节奏控制</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>三、从原型到上线：我们在手感上打磨了什么？</h2>
       <ul>
-        <li><strong>零门槛上手</strong>：打开即玩，无需冗长新手引导，老少皆宜的直觉翻牌交互。</li>
-        <li><strong>爽快连击手感</strong>：精心调校的翻牌动画曲线与递进音效，让连续配对充满律动感。</li>
-        <li><strong>清晰高对比卡面</strong>：每一张魔法卡牌都经过小屏剪影与色彩区分测试，在手机屏幕上也能一眼辨认。</li>
-        <li><strong>碎片时间友好</strong>：单局时长控制在 1–3 分钟，通勤、休息间隙随时来一局。</li>
+        <li><strong>0.18 秒弹性翻牌曲线</strong>：卡牌在点击瞬间轻微抬升再沿中轴翻转，既不会慢到拖累连续点击速度，也保留了实体卡牌翻面的重量感。</li>
+        <li><strong>翻错停留窗口的黄金比例</strong>：翻错两张牌后，如果停留太短（如 0.25 秒）玩家根本记不住图案；停留太长（超过 1.2 秒）又会让人烦躁。经过数十位测试玩家实测，我们将容错展示时长收敛在 <strong>0.55–0.65 秒</strong>，兼顾记忆清晰与操作连贯。</li>
+        <li><strong>小屏高对比卡面设计</strong>：所有图标都经过 48×48 像素缩略剪影测试，确保在地铁通勤或弱光环境下也能一眼分辨色相与轮廓。更多细节可阅读 <a href="/guides/indie-game-design-notes.html">轻量休闲小游戏设计手记</a> 与 <a href="/guides/wechat-minigame-performance.html">微信小游戏渲染优化实战</a>。</li>
       </ul>
 
-      <h2>新手进阶与高分技巧</h2>
+      <h2>四、新手进阶高分攻略</h2>
       <ol>
-        <li><strong>先分区探索，再集中收割</strong>：面对较大的牌阵，先从左上角或边缘按区域依次翻开，将相邻位置的卡牌记成“小块”，比随机乱点更容易形成稳定记忆。</li>
-        <li><strong>善用颜色与主形状双记忆</strong>：与其死记整张图画，不如在心里默念“蓝瓶、红帽、黄星”这样两字短标签，瞬间记忆容量能明显提升。</li>
-        <li><strong>优先完成确定配对以延续连击</strong>：一旦发现刚翻开的牌与之前记住的位置匹配，立即完成配对锁定连击倍率，再继续探索未知区域。</li>
+        <li><strong>先分区探索，再集中收割</strong>：面对 4×4 或更大的牌阵，优先从左上角四格依次翻开，把相邻位置的图案记成一个整体区块，避免视线满屏来回跳跃导致记忆互相覆盖。</li>
+        <li><strong>默念两字特征词</strong>：与其记住整张插画细节，不如在心里默念“蓝瓶、红帽、黄星、橘猫”等双字标签，让听觉记忆与空间记忆协同工作。</li>
+        <li><strong>遇到确定配对优先续连击</strong>：当翻开第一张牌时若脑中立刻浮现另一张的位置，果断完成消除延续连击倍率；若记不清，则顺手探索相邻未翻开的区域，为下一波连消攒信息。</li>
       </ol>
+
+      <h2>五、常见问题 FAQ</h2>
+      <ul>
+        <li><strong>网页试玩版和微信小游戏完整版有什么区别？</strong> 网页版保留了核心三档牌阵、连击计分与本地最高分，适合电脑和手机浏览器即点即玩；微信小游戏完整版包含更多主题关卡、魔法辅助道具与好友排行。</li>
+        <li><strong>微信小游戏需要下载安装包吗？</strong> 不需要，打开微信扫一扫下方二维码即可直接进入，不占用手机存储空间。</li>
+      </ul>
 
       <div class="cta-box">
         <div style="display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
           <img src="/assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="112" height="112" style="border-radius:10px;border:1px solid rgba(20,38,61,0.12);">
           <div>
-            <h3>微信扫一扫，立即开始《魔卡翻翻》</h3>
-            <p>无需下载安装包，打开微信扫描二维码即可进入小游戏体验。</p>
+            <h3>微信扫一扫，畅玩《魔卡翻翻》完整版</h3>
+            <p>或直接点击 <a href="/play/moka-flip-web.html">网页在线试玩版</a> 立刻来一局！</p>
           </div>
         </div>
       </div>
@@ -78,8 +125,10 @@
       <div>© 2026 KoltGames. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="/">首页</a></li>
+        <li><a href="/play/moka-flip-web.html">网页试玩</a></li>
+        <li><a href="/tools/gif-inspector.html">GIF 检测器</a></li>
+        <li><a href="/guides/index.html">教程专栏</a></li>
         <li><a href="https://stickers.koltgames.com/">表情包转 GIF</a></li>
-        <li><a href="/guides/sticker-to-gif-guide.html">使用教程</a></li>
         <li><a href="/about.html">关于我们</a></li>
         <li><a href="/privacy.html">隐私政策</a></li>
         <li><a href="/terms.html">使用条款</a></li>
