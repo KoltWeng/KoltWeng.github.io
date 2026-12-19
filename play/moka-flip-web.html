@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《魔卡翻翻》免费网页在线试玩版：支持 4x3、4x4、5x4 三档难度、连击倍率计分、本地最高分纪录与轻快合成音效，打开浏览器即刻畅玩。">
+  <meta name="description" content="《猫大白数独》免费网页在线试玩版：支持 5×5、6×6、7×7 三档唯一解色块数独（Region Sudoku）棋盘，单击标记排除、翻牌揭晓魔法宝石，打开浏览器即刻畅玩。">
   <link rel="canonical" href="https://koltgames.com/play/moka-flip-web.html">
-  <title>《魔卡翻翻》网页在线试玩版 | KoltGames</title>
+  <title>《猫大白数独》网页在线试玩版 · 色块数独逻辑翻牌 | KoltGames</title>
   <link rel="stylesheet" href="/assets/site.css">
   <meta name="google-adsense-account" content="ca-pub-3709819645799174">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3709819645799174"
@@ -25,16 +25,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 0.9rem;
     }
-    .diff-group {
+    .diff-group, .mode-group {
       display: inline-flex;
       background: #e9f2f7;
       padding: 4px;
       border-radius: 999px;
       gap: 4px;
     }
-    .diff-btn {
+    .diff-btn, .mode-btn {
       border: 0;
       background: transparent;
       color: var(--ink-soft);
@@ -49,8 +49,34 @@
       background: var(--ink);
       color: #fff;
     }
+    .mode-btn.active[data-mode="mark"] {
+      background: #475569;
+      color: #fff;
+    }
+    .mode-btn.active[data-mode="flip"] {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+    .mode-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
     .game-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       align-items: center;
     }
@@ -59,8 +85,8 @@
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.84rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -86,90 +112,144 @@
       letter-spacing: 0.04em;
     }
     .hud-val {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-    .hud-val.combo { color: #e0523c; }
-    .board {
-      display: grid;
-      gap: 0.7rem;
-      max-width: 560px;
-      margin: 0 auto;
-      perspective: 900px;
+    .hud-val.lives { letter-spacing: 0.08em; }
+    .board-wrap {
+      display: flex;
+      justify-content: center;
     }
-    .board.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .board.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .moka-card {
+    .sudoku-board {
+      display: grid;
+      width: 100%;
+      max-width: 476px;
+      border: 3px solid #14263d;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #14263d;
+      box-shadow: 0 12px 28px rgba(20, 38, 61, 0.14);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .sudoku-cell {
       position: relative;
-      aspect-ratio: 1 / 1.12;
+      aspect-ratio: 1 / 1;
       border: 0;
       padding: 0;
-      background: transparent;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-    .moka-card.flipped,
-    .moka-card.matched {
-      transform: rotateY(180deg);
-    }
-    .moka-card.matched {
-      cursor: default;
-    }
-    .card-face {
-      position: absolute;
-      inset: 0;
+      margin: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      user-select: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: clamp(1.15rem, 3.6vw, 1.85rem);
+      color: #14263d;
+      box-sizing: border-box;
+      border-top: 1px solid rgba(20, 38, 61, 0.18);
+      border-right: 1px solid rgba(20, 38, 61, 0.18);
+      border-bottom: 1px solid rgba(20, 38, 61, 0.18);
+      border-left: 1px solid rgba(20, 38, 61, 0.18);
+      transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease;
     }
-    .card-back {
-      background: linear-gradient(135deg, #14263d 0%, #24476e 100%);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      color: #ffc52b;
-      font-size: 1.55rem;
-      box-shadow: 0 8px 18px rgba(20, 38, 61, 0.16);
+    .sudoku-cell:hover:not(.revealed) {
+      filter: brightness(0.95);
     }
-    .card-back::after {
-      content: "✦";
-      opacity: 0.9;
+    .sudoku-cell:active:not(.revealed) {
+      transform: scale(0.94);
     }
-    .card-front {
-      transform: rotateY(180deg);
-      background: #ffffff;
-      border: 2px solid #d5e6f0;
-      box-shadow: 0 8px 18px rgba(20, 38, 61, 0.08);
-      gap: 0.2rem;
+    .sudoku-cell.b-top { border-top: 3px solid #14263d; }
+    .sudoku-cell.b-right { border-right: 3px solid #14263d; }
+    .sudoku-cell.b-bottom { border-bottom: 3px solid #14263d; }
+    .sudoku-cell.b-left { border-left: 3px solid #14263d; }
+
+    .sudoku-cell.marked .cell-symbol {
+      color: rgba(20, 38, 61, 0.56);
+      font-size: clamp(1.05rem, 3vw, 1.55rem);
+      line-height: 1;
     }
-    .moka-card.matched .card-front {
-      background: #eefcf4;
-      border-color: #2bc47d;
+    .sudoku-cell.revealed {
+      cursor: default;
+      box-shadow: inset 0 0 0 3px #f59e0b;
+      animation: gemPop 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
-    .card-emoji { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1; }
-    .card-name { font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
-    .win-banner {
+    .sudoku-cell.revealed .cell-symbol {
+      filter: drop-shadow(0 2px 4px rgba(20, 38, 61, 0.25));
+    }
+    .sudoku-cell.wrong-flash {
+      animation: cellShake 340ms ease;
+      box-shadow: inset 0 0 0 3px #ef4444;
+    }
+    @keyframes gemPop {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes cellShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(5px); }
+      80% { transform: translateX(-3px); }
+    }
+    .status-toast {
+      min-height: 1.5rem;
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .status-toast.error { color: #dc2626; }
+    .status-toast.success { color: #0f766e; }
+
+    .result-banner {
       display: none;
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       padding: 1.15rem 1.35rem;
       border-radius: 14px;
-      background: linear-gradient(135deg, #fff6d6 0%, #e7fbef 100%);
       border: 1px solid rgba(20, 38, 61, 0.12);
       text-align: center;
     }
-    .win-banner.show { display: block; }
-    .win-banner h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
-    .win-banner p { margin: 0 0 0.85rem; color: var(--ink-soft); font-size: 0.94rem; }
-    @media (max-width: 600px) {
+    .result-banner.win {
+      display: block;
+      background: linear-gradient(135deg, #fff6d6 0%, #e7fbef 100%);
+    }
+    .result-banner.lose {
+      display: block;
+      background: linear-gradient(135deg, #fee2e2 0%, #fff7ed 100%);
+    }
+    .result-banner h3 { margin: 0 0 0.35rem; font-size: 1.18rem; }
+    .result-banner p { margin: 0 0 0.85rem; color: var(--ink-soft); font-size: 0.94rem; }
+
+    .rule-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
+    }
+    .rule-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .rule-pill strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 0.1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 680px) {
       .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .board { gap: 0.45rem; }
-      .card-name { display: none; }
+      .rule-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .game-shell { padding: 1.05rem; }
     }
   </style>
 </head>
@@ -192,71 +272,91 @@
     <nav class="breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span>/</span>
-      <a href="/games/moka-flip.html">魔卡翻翻</a>
+      <a href="/games/moka-flip.html">猫大白数独</a>
       <span>/</span>
       <span>网页在线试玩版</span>
     </nav>
 
     <header class="article-header">
-      <p class="eyebrow">Playable Web Demo · 免费直玩</p>
-      <h1>《魔卡翻翻》网页在线试玩版</h1>
-      <p class="article-lead">无需下载安装，直接在浏览器体验《魔卡翻翻》的核心记忆与连击消除循环。支持三档牌阵难度、实时连击倍率计分与本地最高分纪录。</p>
+      <p class="eyebrow">Playable Web Demo · 色块数独免费直玩</p>
+      <h1>《猫大白数独》网页在线试玩版</h1>
+      <p class="article-lead">无需下载安装，直接在浏览器体验《猫大白数独》核心色块逻辑推理玩法。内置 5×5、6×6、7×7 三档回溯求解器严格校验的唯一解棋盘，找出全部隐藏魔法宝石即可通关。</p>
     </header>
 
-    <section class="game-shell" aria-label="魔卡翻翻交互牌桌">
+    <section class="game-shell" aria-label="猫大白数独交互棋盘">
+      <div class="rule-pills" aria-label="四大核心规则速览">
+        <div class="rule-pill"><strong>1. 每行 1 颗</strong>每一横行恰好藏有 1 颗魔法宝石</div>
+        <div class="rule-pill"><strong>2. 每列 1 颗</strong>每一竖列恰好藏有 1 颗魔法宝石</div>
+        <div class="rule-pill"><strong>3. 每色块 1 颗</strong>每个彩色区域恰好藏有 1 颗宝石</div>
+        <div class="rule-pill"><strong>4. 八向不相邻</strong>任意两颗宝石不能紧挨（含斜角）</div>
+      </div>
+
       <div class="game-toolbar">
         <div class="diff-group" role="group" aria-label="难度选择">
-          <button type="button" class="diff-btn active" data-diff="easy">轻松 4×3</button>
-          <button type="button" class="diff-btn" data-diff="normal">标准 4×4</button>
-          <button type="button" class="diff-btn" data-diff="hard">大师 5×4</button>
+          <button type="button" class="diff-btn active" data-diff="easy">入门 5×5</button>
+          <button type="button" class="diff-btn" data-diff="normal">标准 6×6</button>
+          <button type="button" class="diff-btn" data-diff="hard">进阶 7×7</button>
         </div>
         <div class="game-actions">
+          <button type="button" class="mini-btn" id="btn-clear-marks">清空 × 标记</button>
           <button type="button" class="mini-btn" id="btn-sound" aria-pressed="true">音效：开</button>
-          <button type="button" class="mini-btn" id="btn-restart">重新洗牌</button>
+          <button type="button" class="mini-btn" id="btn-restart">重新开始</button>
         </div>
+      </div>
+
+      <div class="mode-bar">
+        <div class="mode-group" role="group" aria-label="点击操作模式">
+          <button type="button" class="mode-btn active" data-mode="mark">标记 ×（排除）</button>
+          <button type="button" class="mode-btn" data-mode="flip">翻开宝石 ✦</button>
+        </div>
+        <p class="mode-hint">提示：桌面端在「标记 ×」模式下，<strong>双击</strong>或<strong>右键</strong>可直接翻开该格检验宝石。</p>
       </div>
 
       <div class="hud-grid">
-        <div class="hud-box"><span class="hud-label">当前得分</span><span class="hud-val" id="hud-score">0</span></div>
-        <div class="hud-box"><span class="hud-label">连击倍率</span><span class="hud-val combo" id="hud-combo">×1</span></div>
-        <div class="hud-box"><span class="hud-label">用时 / 步数</span><span class="hud-val" id="hud-time">00:00 · 0</span></div>
-        <div class="hud-box"><span class="hud-label">本难度最高分</span><span class="hud-val" id="hud-best">0</span></div>
+        <div class="hud-box"><span class="hud-label">已找到宝石</span><span class="hud-val" id="hud-gems">0 / 5</span></div>
+        <div class="hud-box"><span class="hud-label">水晶生命</span><span class="hud-val lives" id="hud-lives">💎💎💎</span></div>
+        <div class="hud-box"><span class="hud-label">当前用时</span><span class="hud-val" id="hud-time">00:00</span></div>
+        <div class="hud-box"><span class="hud-label">本档最快通关</span><span class="hud-val" id="hud-best">--:--</span></div>
       </div>
 
-      <div class="board cols-4" id="game-board" aria-live="polite"></div>
+      <div class="board-wrap">
+        <div class="sudoku-board" id="game-board" role="grid" aria-live="polite"></div>
+      </div>
 
-      <div class="win-banner" id="win-banner">
-        <h3>通关成功！魔法牌桌已全部点亮</h3>
-        <p id="win-summary"></p>
-        <button type="button" class="button" id="btn-play-again">再来一局</button>
+      <div class="status-toast" id="status-toast" aria-live="polite">先观察格子最少的色块，用 × 排除不可能的位置吧！</div>
+
+      <div class="result-banner" id="result-banner">
+        <h3 id="result-title"></h3>
+        <p id="result-summary"></p>
+        <button type="button" class="button" id="btn-play-again">再玩一局</button>
       </div>
     </section>
 
     <article class="prose">
-      <h2>网页试玩版设计说明与计分规则</h2>
-      <p>为了让桌面端与移动端访客在不打开微信的情况下，也能直观体验《魔卡翻翻》的翻牌手感与连击爽感，KoltGames 使用原生 HTML5、CSS 3D 透视变换与 Web Audio 合成音频打造了这套零依赖网页试玩版。整个游戏在浏览器本地运行，不消耗流量，也不会上传任何用户数据。</p>
+      <h2>《猫大白数独》网页试玩版说明与规则详解</h2>
+      <p>为了让电脑和手机浏览器访客在不打开微信的情况下也能体验真正的色块数独（Region Sudoku / Star Battle）逻辑推演，KoltGames 使用原生 HTML5、零外部依赖与 Web Audio 合成音效编写了这套网页试玩版。所有状态与最快通关纪录仅保存在你的本地浏览器中，不上传任何数据。</p>
 
-      <h3>连击倍率与时间奖励公式</h3>
-      <p>不同于只看“翻完就算赢”的传统记忆翻牌，《魔卡翻翻》把<strong>连击节奏</strong>作为核心得分杠杆：</p>
+      <h3>四大核心规则与容错机制</h3>
       <ul>
-        <li><strong>基础配对分</strong>：每次成功翻出两张相同魔法元素卡牌，获得 <code>100</code> 基础分。</li>
-        <li><strong>连击倍率叠加</strong>：连续命中第 2 次起触发 <code>×2</code>、<code>×3</code>、<code>×4</code>……倍率无上限叠加（每次命中得分为 <code>100 × 当前连击数</code>）；一旦翻错，连击倍率重置回 <code>×1</code>。</li>
-        <li><strong>步数与时间效率奖励</strong>：通关时系统会根据剩余时间效率与多余翻牌次数额外结算效率奖励，帮助你冲击当前难度的本地最高分纪录。</li>
+        <li><strong>行列色块唯一性</strong>：在 <code>N×N</code> 棋盘中（共有 <code>N</code> 种不同颜色的连通区域），每行、每列、每个彩色区域都恰好隐藏着 <code>1</code> 颗魔法宝石，因此全局共有 <code>N</code> 颗宝石。</li>
+        <li><strong>八向互不相邻（含对角线）</strong>：任何两颗宝石不能出现在相邻的 8 个方向（上、下、左、右及 4 个斜角）。只要确认某格是宝石，它周围一圈 8 格全部可以直接标 <code>×</code> 排除。</li>
+        <li><strong>标记 × 与翻牌揭晓</strong>：建议先在「标记 ×（排除）」模式下把不可能的格子一一排除，锁定唯一候选格后再切换到「翻开宝石 ✦」模式（或桌面端直接双击/右键）翻开卡牌。</li>
+        <li><strong>三颗水晶生命</strong>：翻到正确的魔法宝石不会消耗生命并会永久点亮；如果不小心翻到空格，卡牌会轻晃退回并扣除 <code>1</code> 颗水晶（每局共 <code>3</code> 颗）。水晶归零则本局挑战失败，可随时重置重来。</li>
       </ul>
 
-      <h3>高分玩家常用的三种记忆策略</h3>
+      <h3>三招快速通关推理思路</h3>
       <ol>
-        <li><strong>2×2 区块化扫描</strong>：在 4×4 或 5×4 牌阵中，不要满屏随机乱翻。先集中翻开左上角 4 张牌建立稳固的短时空间锚点，再依次向右、向下扩展，大脑记忆负担会降低一半以上。</li>
-        <li><strong>延迟收割保连击</strong>：当你发现一张新牌和前面见过的牌能配对时，不要急着只为这一对盲目冒险；记下已有配对位置，在摸清两三对后一口气连续消除，可以把连击倍率迅速叠到 <code>×4</code> 以上。</li>
-        <li><strong>双字特征词编码</strong>：给图案默念简短双字词（如“蓝瓶、金星、紫帽、橘猫”），语音回路与视觉位置双通道协同记忆，在大师 5×4 难度下能明显减少误翻次数。</li>
+        <li><strong>小色块先行法</strong>：以「入门 5×5」为例，左下角只有 2 个格子的色块完全位于最底行，这说明最底行的宝石必定在这 2 格之中——于是最底行其余 3 个属于其他色块的格子都可以立刻标上 <code>×</code>，迅速撕开突破口。</li>
+        <li><strong>独占行列消除法</strong>：在「标准 6×6」中，最左侧有一条竖直的 3 格色块独占了第 1 列的下方 3 格，这意味着第 1 列的宝石必定落在这个色块里，第 1 列上方属于其他色块的格子全部可以排除，从而直接锁死左上角区域的宝石位置！</li>
+        <li><strong>八格封锁与连锁收割</strong>：每翻出 1 颗宝石，立刻把它的同行、同列、同色块以及周围 8 格全部排除。越到后半程，剩余候选格会像多米诺骨牌一样连续唯一化，一口气收尾非常解压。</li>
       </ol>
 
       <div class="cta-box">
         <div style="display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;">
-          <img src="/assets/moka-flip-qrcode.jpg" alt="魔卡翻翻微信小游戏二维码" width="104" height="104" style="border-radius:10px;border:1px solid rgba(20,38,61,0.12);">
+          <img src="/assets/moka-flip-qrcode.jpg" alt="猫大白数独微信小游戏二维码" width="104" height="104" style="border-radius:10px;border:1px solid rgba(20,38,61,0.12);">
           <div>
-            <h3>想体验更多关卡与魔法道具？</h3>
-            <p>打开微信扫一扫体验《魔卡翻翻》微信小游戏完整版，或阅读 <a href="/games/moka-flip.html">完整玩法介绍与关卡机制</a>。</p>
+            <h3>想挑战 8×8、9×9 与 100 道完整关卡？</h3>
+            <p>打开微信扫一扫体验《猫大白数独》微信小游戏完整版（5 大章节 100 关），或阅读 <a href="/games/moka-flip.html">完整玩法规则与进阶攻略</a>。</p>
           </div>
         </div>
       </div>
@@ -282,45 +382,84 @@
 
   <script>
     (() => {
-      const SYMBOLS = [
-        { id: "cat", emoji: "🐱", name: "魔法猫" },
-        { id: "potion", emoji: "🧪", name: "星露瓶" },
-        { id: "hat", emoji: "🎩", name: "礼帽" },
-        { id: "star", emoji: "🌟", name: "星辰" },
-        { id: "crystal", emoji: "🔮", name: "水晶球" },
-        { id: "leaf", emoji: "🍀", name: "四叶草" },
-        { id: "wand", emoji: "🪄", name: "魔杖" },
-        { id: "moon", emoji: "🌙", name: "弯月" },
-        { id: "flame", emoji: "🔥", name: "火苗" },
-        { id: "gem", emoji: "💎", name: "宝石" }
+      // 7 distinct high-contrast pastel region colors
+      const REGION_COLORS = [
+        "#fde68a", // warm amber
+        "#bfdbfe", // sky blue
+        "#bbf7d0", // mint green
+        "#fecdd3", // rose pink
+        "#ddd6fe", // lavender
+        "#fed7aa", // peach orange
+        "#a5f3fc"  // aqua cyan
       ];
-      const DIFFS = {
-        easy: { pairs: 6, cols: 4, label: "轻松 4×3" },
-        normal: { pairs: 8, cols: 4, label: "标准 4×4" },
-        hard: { pairs: 10, cols: 5, label: "大师 5×4" }
+
+      // All 3 puzzles strictly verified via backtracking solver:
+      // 1) every colored region is 4-connected
+      // 2) unique solution (solutions === 1) under 1/row, 1/col, 1/region, no 8-neighbor adjacency
+      const PUZZLES = {
+        easy: {
+          size: 5,
+          label: "入门 5×5",
+          regions: [
+            [1, 1, 0, 0, 0],
+            [1, 1, 1, 0, 0],
+            [1, 0, 0, 0, 2],
+            [3, 3, 3, 2, 2],
+            [4, 4, 3, 3, 2]
+          ],
+          solution: [3, 1, 4, 2, 0]
+        },
+        normal: {
+          size: 6,
+          label: "标准 6×6",
+          regions: [
+            [0, 0, 2, 1, 1, 1],
+            [0, 2, 2, 2, 1, 1],
+            [0, 5, 2, 2, 3, 1],
+            [4, 5, 2, 3, 3, 1],
+            [4, 5, 5, 5, 5, 5],
+            [4, 5, 5, 5, 5, 5]
+          ],
+          solution: [1, 5, 2, 4, 0, 3]
+        },
+        hard: {
+          size: 7,
+          label: "进阶 7×7",
+          regions: [
+            [1, 1, 1, 3, 3, 0, 0],
+            [1, 1, 1, 1, 3, 0, 0],
+            [1, 1, 1, 4, 3, 2, 2],
+            [5, 1, 1, 4, 3, 3, 3],
+            [5, 5, 4, 4, 4, 3, 3],
+            [5, 4, 4, 6, 6, 6, 3],
+            [5, 6, 6, 6, 6, 6, 3]
+          ],
+          solution: [5, 1, 6, 4, 2, 0, 3]
+        }
       };
 
       const boardEl = document.getElementById("game-board");
-      const scoreEl = document.getElementById("hud-score");
-      const comboEl = document.getElementById("hud-combo");
+      const gemsEl = document.getElementById("hud-gems");
+      const livesEl = document.getElementById("hud-lives");
       const timeEl = document.getElementById("hud-time");
       const bestEl = document.getElementById("hud-best");
-      const winBanner = document.getElementById("win-banner");
-      const winSummary = document.getElementById("win-summary");
+      const toastEl = document.getElementById("status-toast");
+      const resultBanner = document.getElementById("result-banner");
+      const resultTitle = document.getElementById("result-title");
+      const resultSummary = document.getElementById("result-summary");
       const soundBtn = document.getElementById("btn-sound");
 
       let currentDiff = "easy";
+      let actionMode = "mark"; // "mark" | "flip"
       let soundOn = true;
       let audioCtx = null;
-      let deck = [];
-      let flipped = [];
-      let matchedCount = 0;
-      let score = 0;
-      let combo = 0;
-      let moves = 0;
+
+      let state = []; // "hidden" | "marked" | "gem"
+      let foundGems = 0;
+      let lives = 3;
       let seconds = 0;
       let timerId = null;
-      let lockBoard = false;
+      let gameOver = false;
 
       function playTone(freq, duration = 0.09, type = "sine") {
         if (!soundOn) return;
@@ -339,9 +478,14 @@
         } catch {}
       }
 
-      function bestKey(diff) { return "kolt_moka_best_" + diff; }
-      function getBest(diff) { return Number(localStorage.getItem(bestKey(diff)) || "0"); }
-      function setBest(diff, val) { localStorage.setItem(bestKey(diff), String(val)); }
+      function bestKey(diff) { return "kolt_catdabai_best_" + diff; }
+      function getBest(diff) {
+        const raw = localStorage.getItem(bestKey(diff));
+        return raw ? Number(raw) : null;
+      }
+      function setBest(diff, sec) {
+        localStorage.setItem(bestKey(diff), String(sec));
+      }
 
       function formatTime(sec) {
         const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -349,24 +493,13 @@
         return `${m}:${s}`;
       }
 
-      function updateHud() {
-        scoreEl.textContent = String(score);
-        comboEl.textContent = `×${Math.max(1, combo)}`;
-        timeEl.textContent = `${formatTime(seconds)} · ${moves}`;
-        bestEl.textContent = String(getBest(currentDiff));
-      }
-
-      function shuffle(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
+      function setToast(text, kind = "") {
+        toastEl.textContent = text;
+        toastEl.className = "status-toast" + (kind ? " " + kind : "");
       }
 
       function startTimer() {
-        if (timerId) return;
+        if (timerId || gameOver) return;
         timerId = window.setInterval(() => {
           seconds += 1;
           updateHud();
@@ -380,89 +513,164 @@
         }
       }
 
+      function updateHud() {
+        const n = PUZZLES[currentDiff].size;
+        gemsEl.textContent = `${foundGems} / ${n}`;
+        livesEl.textContent = "💎".repeat(lives) + "🖤".repeat(3 - lives);
+        timeEl.textContent = formatTime(seconds);
+        const best = getBest(currentDiff);
+        bestEl.textContent = best === null ? "--:--" : formatTime(best);
+      }
+
+      function renderCell(r, c) {
+        const n = PUZZLES[currentDiff].size;
+        const btn = boardEl.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+        if (!btn) return;
+        const cellState = state[r][c];
+        const symEl = btn.querySelector(".cell-symbol");
+        btn.classList.remove("marked", "revealed");
+        if (cellState === "marked") {
+          btn.classList.add("marked");
+          symEl.textContent = "×";
+          btn.setAttribute("aria-label", `第 ${r + 1} 行第 ${c + 1} 列，已标记排除`);
+        } else if (cellState === "gem") {
+          btn.classList.add("revealed");
+          symEl.textContent = "💎";
+          btn.setAttribute("aria-label", `第 ${r + 1} 行第 ${c + 1} 列，魔法宝石`);
+        } else {
+          symEl.textContent = "";
+          btn.setAttribute("aria-label", `第 ${r + 1} 行第 ${c + 1} 列，未翻开`);
+        }
+      }
+
+      function toggleMark(r, c) {
+        if (gameOver || state[r][c] === "gem") return;
+        startTimer();
+        state[r][c] = state[r][c] === "marked" ? "hidden" : "marked";
+        renderCell(r, c);
+        playTone(state[r][c] === "marked" ? 360 : 300, 0.05, "triangle");
+      }
+
+      function tryFlip(r, c) {
+        if (gameOver || state[r][c] === "gem") return;
+        startTimer();
+        const puzzle = PUZZLES[currentDiff];
+        const isGem = puzzle.solution[r] === c;
+
+        if (isGem) {
+          state[r][c] = "gem";
+          foundGems += 1;
+          renderCell(r, c);
+          playTone(520 + foundGems * 65, 0.14, "sine");
+          setToast(`太棒了！在第 ${r + 1} 行第 ${c + 1} 列发现了魔法宝石（${foundGems}/${puzzle.size}）`, "success");
+          updateHud();
+
+          if (foundGems === puzzle.size) {
+            gameOver = true;
+            stopTimer();
+            const prevBest = getBest(currentDiff);
+            if (prevBest === null || seconds < prevBest) {
+              setBest(currentDiff, seconds);
+            }
+            updateHud();
+            playTone(880, 0.24, "sine");
+            resultTitle.textContent = "通关成功！所有魔法宝石已全部揭晓";
+            resultSummary.textContent = `难度：${puzzle.label} · 用时 ${formatTime(seconds)} · 剩余水晶 ${lives} / 3`;
+            resultBanner.className = "result-banner win";
+          }
+        } else {
+          lives = Math.max(0, lives - 1);
+          playTone(210, 0.14, "sawtooth");
+          const btn = boardEl.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+          if (btn) {
+            btn.classList.remove("wrong-flash");
+            void btn.offsetWidth;
+            btn.classList.add("wrong-flash");
+          }
+          // Automatically mark the verified empty cell as × to help the player
+          state[r][c] = "marked";
+          renderCell(r, c);
+          updateHud();
+
+          if (lives === 0) {
+            gameOver = true;
+            stopTimer();
+            setToast("3 颗水晶生命已耗尽，本局挑战结束。", "error");
+            resultTitle.textContent = "水晶耗尽，差一点就解开了！";
+            resultSummary.textContent = `已找到 ${foundGems} / ${puzzle.size} 颗宝石 · 建议先用「标记 ×」排除行列与八向邻格后再翻牌。`;
+            resultBanner.className = "result-banner lose";
+          } else {
+            setToast(`这里没有宝石，扣除 1 颗水晶（已自动标 ×，剩余 ${lives} 颗水晶）`, "error");
+          }
+        }
+      }
+
       function initGame(diff = currentDiff) {
         currentDiff = diff;
         stopTimer();
-        flipped = [];
-        matchedCount = 0;
-        score = 0;
-        combo = 0;
-        moves = 0;
+        const puzzle = PUZZLES[diff];
+        const n = puzzle.size;
+
+        state = Array.from({ length: n }, () => Array(n).fill("hidden"));
+        foundGems = 0;
+        lives = 3;
         seconds = 0;
-        lockBoard = false;
-        winBanner.classList.remove("show");
+        gameOver = false;
+        resultBanner.className = "result-banner";
+        setToast(`已载入「${puzzle.label}」唯一解棋盘：先找小色块，用 × 逐步排除吧！`);
 
-        const cfg = DIFFS[diff];
-        boardEl.className = `board cols-${cfg.cols}`;
-        const chosen = SYMBOLS.slice(0, cfg.pairs);
-        deck = shuffle([...chosen, ...chosen]);
-
+        boardEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
         boardEl.innerHTML = "";
-        deck.forEach((sym, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "moka-card";
-          btn.dataset.index = String(idx);
-          btn.dataset.id = sym.id;
-          btn.setAttribute("aria-label", `第 ${idx + 1} 张魔法卡牌`);
-          btn.innerHTML = `
-            <span class="card-face card-back"></span>
-            <span class="card-face card-front">
-              <span class="card-emoji">${sym.emoji}</span>
-              <span class="card-name">${sym.name}</span>
-            </span>
-          `;
-          btn.addEventListener("click", () => handleFlip(btn));
-          boardEl.appendChild(btn);
-        });
-        updateHud();
-      }
 
-      function handleFlip(cardEl) {
-        if (lockBoard || cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
-        startTimer();
-        cardEl.classList.add("flipped");
-        playTone(440, 0.06, "triangle");
-        flipped.push(cardEl);
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const reg = puzzle.regions[r][c];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sudoku-cell";
+            btn.dataset.r = String(r);
+            btn.dataset.c = String(c);
+            btn.style.backgroundColor = REGION_COLORS[reg % REGION_COLORS.length];
 
-        if (flipped.length < 2) return;
-        moves += 1;
-        lockBoard = true;
-        const [first, second] = flipped;
+            // Bold borders between distinct colored regions
+            if (r > 0 && puzzle.regions[r - 1][c] !== reg) btn.classList.add("b-top");
+            if (r < n - 1 && puzzle.regions[r + 1][c] !== reg) btn.classList.add("b-bottom");
+            if (c > 0 && puzzle.regions[r][c - 1] !== reg) btn.classList.add("b-left");
+            if (c < n - 1 && puzzle.regions[r][c + 1] !== reg) btn.classList.add("b-right");
 
-        if (first.dataset.id === second.dataset.id) {
-          combo += 1;
-          score += 100 * combo;
-          matchedCount += 1;
-          playTone(520 + Math.min(combo, 8) * 65, 0.14, "sine");
-          window.setTimeout(() => {
-            first.classList.add("matched");
-            second.classList.add("matched");
-            flipped = [];
-            lockBoard = false;
-            updateHud();
-            if (matchedCount === DIFFS[currentDiff].pairs) {
-              stopTimer();
-              const timeBonus = Math.max(0, 300 - seconds * 3);
-              score += timeBonus;
-              const prevBest = getBest(currentDiff);
-              if (score > prevBest) setBest(currentDiff, score);
-              updateHud();
-              playTone(880, 0.22, "sine");
-              winSummary.textContent = `难度：${DIFFS[currentDiff].label} · 用时 ${formatTime(seconds)} · 共 ${moves} 步 · 时间效率加分 +${timeBonus} · 最终得分 ${score}！`;
-              winBanner.classList.add("show");
-            }
-          }, 220);
-        } else {
-          combo = 0;
-          playTone(230, 0.12, "sawtooth");
-          window.setTimeout(() => {
-            first.classList.remove("flipped");
-            second.classList.remove("flipped");
-            flipped = [];
-            lockBoard = false;
-            updateHud();
-          }, 620);
+            btn.innerHTML = `<span class="cell-symbol"></span>`;
+
+            // Click follows selected mode; double-click or right-click always triggers flip (desktop shortcut)
+            let clickTimer = null;
+            btn.addEventListener("click", () => {
+              if (actionMode === "flip") {
+                tryFlip(r, c);
+                return;
+              }
+              if (clickTimer) {
+                window.clearTimeout(clickTimer);
+                clickTimer = null;
+                tryFlip(r, c);
+              } else {
+                clickTimer = window.setTimeout(() => {
+                  clickTimer = null;
+                  toggleMark(r, c);
+                }, 210);
+              }
+            });
+
+            btn.addEventListener("contextmenu", (e) => {
+              e.preventDefault();
+              if (actionMode === "mark") {
+                tryFlip(r, c);
+              } else {
+                toggleMark(r, c);
+              }
+            });
+
+            boardEl.appendChild(btn);
+            renderCell(r, c);
+          }
         }
         updateHud();
       }
@@ -473,6 +681,28 @@
           btn.classList.add("active");
           initGame(btn.dataset.diff);
         });
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          actionMode = btn.dataset.mode;
+        });
+      });
+
+      document.getElementById("btn-clear-marks").addEventListener("click", () => {
+        if (gameOver) return;
+        const n = PUZZLES[currentDiff].size;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (state[r][c] === "marked") {
+              state[r][c] = "hidden";
+              renderCell(r, c);
+            }
+          }
+        }
+        setToast("已清空所有 × 标记，可重新开始推理。");
       });
 
       soundBtn.addEventListener("click", () => {

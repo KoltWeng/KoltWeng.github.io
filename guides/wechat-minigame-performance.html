@@ -38,7 +38,7 @@
     <header class="article-header">
       <p class="eyebrow">独立开发 · 微信小游戏工程</p>
       <h1>微信小游戏首包体积与 60fps 渲染优化实战：纹理治理、对象池与音频延迟</h1>
-      <p class="article-lead">在微信小游戏生态里，首屏加载多等 2 秒，流失率就会跳升 20% 以上。本文复盘 KoltGames 在打磨《魔卡翻翻》等轻量休闲小游戏时，从 4MB 首包瘦身到低端安卓机稳帧 60fps 的四套实用方案。</p>
+      <p class="article-lead">在微信小游戏生态里，首屏加载多等 2 秒，流失率就会跳升 20% 以上。本文复盘 KoltGames 在打磨《猫大白数独》等轻量休闲小游戏时，从 4MB 首包瘦身到低端安卓机稳帧 60fps 的四套实用方案。</p>
       <div class="article-meta">
         <span>作者：KoltGames 团队</span>
         <span>更新日期：2026 年 12 月 19 日</span>
@@ -86,7 +86,7 @@
       </table>
 
       <h2>三、对象池（Object Pool）消除连击时的瞬间掉帧</h2>
-      <p>在《魔卡翻翻》连击消除的瞬间，屏幕会同时弹出星光粒子、飘字分数和光环特效。如果每次消除都现场 <code>instantiate</code> 新节点、动画播完再 <code>destroy</code>，JavaScript 的垃圾回收（GC）就会在连击最高潮时突然停顿 30–50 毫秒，让玩家明显感觉到“卡了一下”。</p>
+      <p>在《猫大白数独》连续翻出魔法宝石或触发整关胜利庆祝的瞬间，屏幕会同时弹出星光粒子、飘字提示和光环特效。如果每次翻牌都现场 <code>instantiate</code> 新节点、动画播完再 <code>destroy</code>，JavaScript 的垃圾回收（GC）就会在交互高潮时突然停顿 30–50 毫秒，让玩家明显感觉到“卡了一下”。</p>
       <p>引入轻量对象池后，我们在进入关卡前的加载帧里预先实例化 12 个粒子组件和 8 个飘字节点；每次消除直接从池中取出复用，播放完毕后归位隐藏，整局游戏几乎实现 <strong>0 次高频对象分配与回收</strong>，连击动画如丝般顺滑。</p>
 
       <h2>四、治理移动端小游戏音频的“首播卡顿”</h2>
@@ -95,10 +95,10 @@
 
       <div class="cta-box">
         <div>
-          <h3>亲自感受流畅翻牌与连击音效</h3>
-          <p>在浏览器直接试玩《魔卡翻翻》网页版，无需下载即刻体验。</p>
+          <h3>亲自感受流畅翻牌与推理反馈</h3>
+          <p>在浏览器直接试玩《猫大白数独》网页版，无需下载即刻体验。</p>
         </div>
-        <a class="button" href="/play/moka-flip-web.html">打开《魔卡翻翻》网页试玩 →</a>
+        <a class="button" href="/play/moka-flip-web.html">打开《猫大白数独》网页试玩 →</a>
       </div>
     </article>
   </main>
